@@ -379,7 +379,7 @@ async function loadPublishedMenu(){
   const table=parseCSV(raw);if(table.length<2)throw new Error('La hoja no contiene filas de productos.');
   const heads=table[0].map(norm);
   const col=(...names)=>heads.findIndex(h=>names.some(n=>h===norm(n)));
-  const ix={cat:col('Categoria','Categoría'),name:col('Producto'),desc:col('Descripcion','Descripción'),price:col('Precio'),avail:col('Disponible'),photo:col('Foto','Imagen'),sub:col('Subcategoria','Subcategoría'),featured:col('Destacado'),order:col('Orden')};
+  const ix={cat:col('Categoria','Categoría'),name:col('Producto'),desc:col('Descripcion','Descripción'),price:col('Precio'),avail:col('Disponible'),photo:col('Foto','Imagen'),sub:col('Subcategoria','Subcategoría'),featured:col('Destacado'),order:col('Orden'),topOrder:col('Orden TOP')};
   if(ix.cat<0||ix.name<0||ix.price<0)throw new Error('Faltan columnas requeridas: Categoría, Producto o Precio.');
   const inferSubcategory=(category,name)=>{
    const c=norm(category),n=norm(name);
@@ -394,7 +394,7 @@ async function loadPublishedMenu(){
    return '';
   };
   const records=table.slice(1).map((r,index)=>({
-   cat:(r[ix.cat]||'').trim(),name:(r[ix.name]||'').trim(),desc:ix.desc>=0?(r[ix.desc]||'').trim():'',price:parsePrice(r[ix.price]),available:ix.avail>=0?yes(r[ix.avail]):true,photo:((ix.photo>=0?(r[ix.photo]||'').trim():'')||PRODUCT_PHOTOS[norm((r[ix.name]||'').trim())]||''),sub:(ix.sub>=0?(r[ix.sub]||'').trim():'')||inferSubcategory((r[ix.cat]||'').trim(),(r[ix.name]||'').trim()),featured:ix.featured>=0?yes(r[ix.featured],false):false,order:ix.order>=0?parsePrice(r[ix.order]):null,sourceIndex:index
+   cat:(r[ix.cat]||'').trim(),name:(r[ix.name]||'').trim(),desc:ix.desc>=0?(r[ix.desc]||'').trim():'',price:parsePrice(r[ix.price]),available:ix.avail>=0?yes(r[ix.avail]):true,photo:((ix.photo>=0?(r[ix.photo]||'').trim():'')||PRODUCT_PHOTOS[norm((r[ix.name]||'').trim())]||''),sub:(ix.sub>=0?(r[ix.sub]||'').trim():'')||inferSubcategory((r[ix.cat]||'').trim(),(r[ix.name]||'').trim()),featured:ix.featured>=0?yes(r[ix.featured],false):false,order:ix.order>=0?parsePrice(r[ix.order]):null,topOrder:ix.topOrder>=0?parsePrice(r[ix.topOrder]):null,sourceIndex:index
   })).filter(x=>x.cat&&x.name);
   if(!records.length)throw new Error('No se encontraron productos con categoría y nombre.');
   const groups={};
@@ -402,7 +402,7 @@ async function loadPublishedMenu(){
   records.sort((a,b)=>{if(a.cat!==b.cat)return a.sourceIndex-b.sourceIndex;const ao=Number(a.order)||a.sourceIndex+1,bo=Number(b.order)||b.sourceIndex+1;return ao-bo||a.sourceIndex-b.sourceIndex;});
   records.forEach(x=>{const key=x.cat; if(!groups[key])groups[key]=[];groups[key].push([x.name,x.price,x.desc,x.photo,x.available,x.sub,x.featured,x.order])});
   const next=[];
-  const featured=records.filter(x=>x.featured).map(x=>[x.name,x.price,x.desc,x.photo,x.available,x.sub,x.featured,x.order]);
+  const featured=records.filter(x=>x.featured).sort((a,b)=>(Number(a.topOrder)||999)-(Number(b.topOrder)||999)||a.name.localeCompare(b.name,'es')).map(x=>[x.name,x.price,x.desc,x.photo,x.available,x.sub,x.featured,x.order]);
   if(featured.length)next.push({id:'top',title:'Top más pedidos de Zucca',sub:'Los favoritos de nuestros clientes.',items:featured});
   const ordered=Object.keys(groups).sort((a,b)=>{
    const aa=categoryOrder.indexOf(a),bb=categoryOrder.indexOf(b);
