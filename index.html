@@ -630,14 +630,52 @@ document.getElementById('sendOrder').onclick=()=>{
  const form=document.getElementById('zuccaOrderForm');
  form.action=ORDER_API_URL;
  document.getElementById('zuccaOrderPayload').value=JSON.stringify(orderPayload);
+ // Convierte letras y números a negrita Unicode: se ven gruesos incluso en la vista previa de WhatsApp.
+ const waBold=value=>Array.from(String(value)).map(char=>{
+  const decomposed=char.normalize('NFD');
+  const base=Array.from(decomposed)[0];
+  const marks=Array.from(decomposed).slice(1).join('');
+  const code=base.codePointAt(0);
+  let boldChar=base;
+  if(code>=65&&code<=90) boldChar=String.fromCodePoint(0x1D5D4+(code-65));
+  else if(code>=97&&code<=122) boldChar=String.fromCodePoint(0x1D5EE+(code-97));
+  else if(code>=48&&code<=57) boldChar=String.fromCodePoint(0x1D7EC+(code-48));
+  return boldChar+marks;
+ }).join('');
  const itemLines=cart.map(x=>{
-  let line='• *'+x.qty+' x '+x.name+'* — *'+money(x.price*x.qty)+'*';
+  let line='• '+waBold(x.qty+' x '+x.name)+' — '+waBold(money(x.price*x.qty));
   if(x.modifiers?.length){
-   line+=x.modifiers.length===1?'\n   _Media:_ '+x.modifiers[0]:'\n   _Mitad 1:_ '+x.modifiers[0]+'\n   _Mitad 2:_ '+x.modifiers[1];
+   line+=x.modifiers.length===1?'\n   '+waBold('MEDIA:')+' '+x.modifiers[0]:'\n   '+waBold('MITAD 1:')+' '+x.modifiers[0]+'\n   '+waBold('MITAD 2:')+' '+x.modifiers[1];
   }
   return line;
  }).join('\n');
- const msg='*ZUCCA | NUEVO PEDIDO*\n'+'━━━━━━━━━━━━━━━━━━\n\n'+'*DETALLE DEL PEDIDO*\n'+itemLines+'\n\n'+'━━━━━━━━━━━━━━━━━━\n'+'*RESUMEN*\n'+'Subtotal: '+money(subtotal)+'\n'+(mode==='envio'?'Envío a domicilio: '+money(fee)+'\n':'Retiro en el local: *SIN COSTO*\n')+'*TOTAL: '+money(total)+'*\n\n'+'━━━━━━━━━━━━━━━━━━\n'+'*DATOS DEL CLIENTE*\n'+'Apellido: '+surname+'\n'+'Teléfono: '+customerPhone+'\n'+'Modalidad: '+(mode==='envio'?'Envío a domicilio':'Retiro en el local')+(mode==='envio'?'\nDirección: '+address:'')+'\n\n'+'*FORMA DE PAGO*\n'+paymentText+(notes?'\n\n*INDICACIONES*\n'+notes:'');
+ const paymentBlock=payment==='efectivo'
+  ?waBold('EFECTIVO')+'\n'+waBold('Paga con:')+' '+waBold(money(paid))+'\n'+waBold('Vuelto:')+' '+waBold(money(paid-total))
+  :waBold('TRANSFERENCIA')+' (solicito los datos para transferir)';
+ const msg=[
+  waBold('ZUCCA | NUEVO PEDIDO'),
+  '━━━━━━━━━━━━━━━━━━━━',
+  '',
+  waBold('DETALLE DEL PEDIDO'),
+  itemLines,
+  '',
+  '━━━━━━━━━━━━━━━━━━━━',
+  waBold('RESUMEN'),
+  waBold('Subtotal:')+' '+waBold(money(subtotal)),
+  mode==='envio'?waBold('Envío a domicilio:')+' '+waBold(money(fee)):waBold('Retiro en el local: SIN COSTO'),
+  waBold('TOTAL:')+' '+waBold(money(total)),
+  '',
+  '━━━━━━━━━━━━━━━━━━━━',
+  waBold('DATOS DEL CLIENTE'),
+  waBold('Apellido:')+' '+surname,
+  waBold('Teléfono:')+' '+waBold(customerPhone),
+  waBold('Modalidad:')+' '+(mode==='envio'?'Envío a domicilio':'Retiro en el local'),
+  ...(mode==='envio'?[waBold('Dirección:')+' '+address]:[]),
+  '',
+  waBold('FORMA DE PAGO'),
+  paymentBlock,
+  ...(notes?['',waBold('INDICACIONES'),notes]:[])
+ ].join('\n');
  // Abre WhatsApp primero; registra y limpia solo si la ventana pudo abrirse.
  const waWindow=window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg),'_blank');
  if(waWindow){
