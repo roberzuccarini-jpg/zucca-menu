@@ -272,7 +272,7 @@
 <div class="combo-modal" id="recommendModal" role="dialog" aria-modal="true" aria-labelledby="recommendTitle">
  <div class="combo-dialog recommend-dialog">
   <div class="drawerhead"><h2 id="recommendTitle">Dejá que Zucca elija por vos</h2><button class="close" id="closeRecommend" type="button">Cerrar ✕</button></div>
-  <p id="recommendIntro">Elegimos uno de los 5 productos más pedidos de Zucca.</p>
+  <p id="recommendIntro">Te mostramos un producto al azar de nuestro menú.</p>
   <div id="recommendProductPhoto" class="recommend-product-photo"><div class="recommend-photo-fallback">ZUCCA<small>CASA DE COMIDAS</small></div></div>
   <div class="recommend-product-info">
    <div id="recommendRank" class="recommend-rank">FAVORITO DE ZUCCA</div>
@@ -280,7 +280,7 @@
    <p id="recommendProductDescription"></p>
    <div id="recommendProductPrice" class="recommend-product-price"></div>
   </div>
-  <div id="recommendEmpty" class="recommend-empty" hidden>Todavía no hay productos destacados disponibles para recomendar. Explorá el menú y volvé a probar más tarde.</div>
+  <div id="recommendEmpty" class="recommend-empty" hidden>No encontramos productos disponibles para recomendar en este momento.</div>
   <div class="recommend-actions">
    <button class="secondary" id="anotherRecommendation" type="button">DAME OTRA ↻</button>
    <button class="primary" id="addRecommendation" type="button">AGREGAR AL PEDIDO</button>
@@ -625,21 +625,27 @@ function add(p,modifiers=null){
  showAddedToast(addedLabel);
 }
 function getRecommendationCandidates(){
- const top=sections.find(section=>section.id==='top');
- return (top?.items||[]).slice(0,5).filter(product=>product&&product[0]&&product[4]!==false&&product[1]!==null&&product[1]!==undefined&&Number.isFinite(Number(product[1]))&&Number(product[1])>0);
+ const excludedCategories=new Set(['papas','papas fritas','salsas','bebidas']);
+ const candidates=sections
+  .filter(section=>section.id!=='top'&&!excludedCategories.has(norm(section.title)))
+  .flatMap(section=>section.items||[])
+  .filter(product=>product&&product[0]&&product[4]!==false&&product[1]!==null&&product[1]!==undefined&&Number.isFinite(Number(product[1]))&&Number(product[1])>0);
+ // Evita duplicados si el menú contiene un mismo producto en más de una categoría.
+ const unique=new Map();
+ candidates.forEach(product=>{const key=norm(product[0]);if(!unique.has(key))unique.set(key,product)});
+ return [...unique.values()];
 }
 let currentRecommendation=null,lastRecommendedName='';
 function setRecommendationProduct(product){
  currentRecommendation=product;
  const photo=document.getElementById('recommendProductPhoto');
  const rank=document.getElementById('recommendRank');
- const section=sections.find(item=>item.id==='top');
- const position=(section?.items||[]).findIndex(item=>norm(item[0])===norm(product[0]));
+
  const hasPhoto=product[3]&&(/^https?:\/\//i.test(product[3])||/^data:image\/(jpeg|png|webp);base64,/i.test(product[3]));
  photo.innerHTML=hasPhoto?'<img src="'+esc(product[3])+'" alt="'+esc(product[0])+'">':'<div class="recommend-photo-fallback">ZUCCA<small>CASA DE COMIDAS</small></div>';
- rank.textContent=position>=0?'TOP '+(position+1)+' · MÁS PEDIDO':'FAVORITO DE ZUCCA';
+ rank.textContent='DESCUBRIMIENTO ZUCCA';
  document.getElementById('recommendProductName').textContent=product[0];
- document.getElementById('recommendProductDescription').textContent=product[2]||'Uno de los favoritos de Zucca.';
+ document.getElementById('recommendProductDescription').textContent=product[2]||'Una opción para descubrir en Zucca.';
  document.getElementById('recommendProductPrice').textContent=money(product[1]);
  document.getElementById('recommendEmpty').hidden=true;
  photo.hidden=false;
@@ -661,14 +667,14 @@ function showRecommendation(){
   return;
  }
  const candidates=getRecommendationCandidates();
- document.getElementById('recommendIntro').textContent='Elegimos uno de los productos mejor posicionados y disponibles del TOP automático de Zucca.';
+ document.getElementById('recommendIntro').textContent='Un producto al azar de nuestro menú, para que descubras algo nuevo.';
  document.getElementById('anotherRecommendation').disabled=candidates.length<2;
  if(!candidates.length){
   currentRecommendation=null;
   document.getElementById('recommendProductPhoto').hidden=true;
   document.querySelector('.recommend-product-info').hidden=true;
   document.getElementById('recommendEmpty').hidden=false;
-  document.getElementById('recommendEmpty').textContent='Todavía no hay productos destacados disponibles para recomendar. Explorá el menú y volvé a probar más tarde.';
+  document.getElementById('recommendEmpty').textContent='No encontramos productos disponibles para recomendar en este momento.';
   document.getElementById('addRecommendation').hidden=true;
  }else{
   let pool=candidates.filter(product=>norm(product[0])!==norm(lastRecommendedName));
