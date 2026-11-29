@@ -314,7 +314,10 @@ function renderProductCard(s,p,showSubLabel=false){
  let available=p[4]!==false;
  card.innerHTML=`<div class="photo">${photo}</div><div class="info">${showSubLabel&&p[5]?`<div style="color:#c9b400;font-size:10px;font-weight:800;margin-bottom:5px">${esc(p[5])}</div>`:''}<h3>${esc(p[0])}</h3><p class="desc">${esc(p[2]||'')}</p><div class="price">${p[1]===null?'Consultar precio':money(p[1])}</div><button class="add" ${(p[1]===null||!available)?'disabled':''}>${!available?'AGOTADO':p[1]===null?'PRECIO A CONFIRMAR':'AGREGAR +'}</button></div>`;
  if(!available)card.querySelector('.add').style.opacity='.5';
- if(p[1]!==null && available)card.querySelector('button').addEventListener('click',()=>{if(isPizzaProduct(p))openPizzaChoice(p);else add(p)});
+ if(p[1]!==null && available)card.querySelector('button').addEventListener('click',()=>{
+  trackAnalyticsEvent('interes_producto',p[0]);
+  if(isPizzaProduct(p))openPizzaChoice(p);else add(p);
+ });
  return card;
 }
 function renderSections(filter=''){
@@ -616,6 +619,7 @@ function showAddedToast(label){
 }
 function add(p,modifiers=null){
  if(!modifiers && isComboProduct(p)){openComboSelector(p);return}
+ trackAnalyticsEvent('agregado_carrito',p[0]);
  const modifierKey=modifiers?modifiers.slice().sort().join('||'):'';
  let i=cart.find(x=>x.name===p[0] && (x.modifierKey||'')===modifierKey);
  if(i)i.qty++;
@@ -638,6 +642,7 @@ function getRecommendationCandidates(){
 let currentRecommendation=null,lastRecommendedName='';
 function setRecommendationProduct(product){
  currentRecommendation=product;
+ trackAnalyticsEvent('interes_producto',product[0]);
  const photo=document.getElementById('recommendProductPhoto');
  const rank=document.getElementById('recommendRank');
 
@@ -729,6 +734,50 @@ clearSearchButton.addEventListener('click',clearMenuSearch);
 document.querySelectorAll('input[name="deliveryMode"]').forEach(r=>r.addEventListener('change',updateDeliveryUI));
 document.querySelectorAll('input[name="paymentMode"]').forEach(r=>r.addEventListener('change',updatePaymentUI));document.getElementById('cashAmount').addEventListener('input',updateCashChange);
 const ORDER_API_URL='https://script.google.com/macros/s/AKfycbxaWeDEawsJyVKBx4mLYRLkk_LDMnUb3SLqADN8c3LsfNp_vOgixb7QV72PwFpEJZ0B5g/exec';
+
+// Estadísticas anónimas: el identificador dura lo que dura la pestaña/sesión.
+const ANALYTICS_SESSION_KEY='zucca_analytics_session_v1';
+let analyticsFallbackSession='';
+function getAnalyticsSessionId(){
+ try{
+  let id=sessionStorage.getItem(ANALYTICS_SESSION_KEY);
+  if(!id){
+   id='zs-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+   sessionStorage.setItem(ANALYTICS_SESSION_KEY,id);
+  }
+  return id;
+ }catch(error){
+  if(!analyticsFallbackSession)analyticsFallbackSession='zs-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+  return analyticsFallbackSession;
+ }
+}
+function trackAnalyticsEvent(event,product=''){
+ if(!['visita','interes_producto','agregado_carrito','pedido_iniciado'].includes(event))return;
+ try{
+  const referrer= document.referrer ? new URL(document.referrer).hostname : '';
+  const payload={
+   type:'analytics',event,session:getAnalyticsSessionId(),
+   product:String(product||'').slice(0,160),
+   page:location.pathname||'/',
+   device:/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')?'Celular':'Computadora',
+   referrer
+  };
+  const body=new URLSearchParams({analytics:JSON.stringify(payload)});
+  if(navigator.sendBeacon){
+   try{if(navigator.sendBeacon(ORDER_API_URL,body))return;}catch(error){}
+  }
+  fetch(ORDER_API_URL,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString(),keepalive:true}).catch(()=>{});
+ }catch(error){
+  // Las estadísticas nunca deben interrumpir el menú ni el proceso de compra.
+ }
+}
+function startAnalyticsTracking(){
+ try{
+  if(sessionStorage.getItem('zucca_analytics_visit_logged_v1'))return;
+  sessionStorage.setItem('zucca_analytics_visit_logged_v1','1');
+ }catch(error){}
+ trackAnalyticsEvent('visita');
+}
 function makeClientOrderKey(){return 'web-'+Date.now()+'-'+Math.random().toString(36).slice(2,12)}
 const LAST_ORDER_STORAGE_KEY='zucca_last_web_order_v1';
 function updateStoreStatus(){
@@ -891,6 +940,7 @@ document.getElementById('sendOrder').onclick=()=>{
  // Abre WhatsApp primero; registra y limpia solo si la ventana pudo abrirse.
  const waWindow=window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg),'_blank');
  if(waWindow){
+  trackAnalyticsEvent('pedido_iniciado');
   saveLastOrderForRepeat();
   form.submit();
   cart=[];
@@ -929,7 +979,7 @@ adminInfo.addEventListener('click',()=>{
  window.open(ADMIN_URL,'_blank');
  adminInfo.classList.remove('visible');
 });
-renderSections();renderCart();updatePaymentUI();updateStoreStatus();updateRepeatOrderButton();setInterval(updateStoreStatus,60000);
+renderSections();renderCart();updatePaymentUI();updateStoreStatus();updateRepeatOrderButton();startAnalyticsTracking();setInterval(updateStoreStatus,60000);
 const refreshButton=document.getElementById('refreshMenu');
 refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;
