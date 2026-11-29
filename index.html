@@ -630,10 +630,33 @@ document.getElementById('sendOrder').onclick=()=>{
  const form=document.getElementById('zuccaOrderForm');
  form.action=ORDER_API_URL;
  document.getElementById('zuccaOrderPayload').value=JSON.stringify(orderPayload);
- const msg='Hola Zucca! Quiero hacer este pedido:\n\n'+cart.map(x=>x.qty+' x '+x.name+' — '+money(x.price*x.qty)+(x.modifiers?.length?(x.modifiers.length===1?'\n   Media: '+x.modifiers[0]:'\n   Mitad 1: '+x.modifiers[0]+'\n   Mitad 2: '+x.modifiers[1]):'')).join('\n')+'\n\nSubtotal: '+money(subtotal)+'\n'+(mode==='envio'?'Envío a domicilio: '+money(fee)+'\n':'Retiro en el local: sin costo\n')+'TOTAL: '+money(total)+'\n\nApellido: '+surname+'\nTeléfono: '+customerPhone+'\nModalidad: '+(mode==='envio'?'Envío a domicilio':'Retiro en el local')+(mode==='envio'?'\nDirección: '+address:'')+'\n'+paymentText+(notes?'\nIndicaciones: '+notes:'');
- // El formulario registra el pedido en segundo plano. WhatsApp se abre en la misma interacción del usuario.
- form.submit();
- window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg),'_blank');
+ const itemLines=cart.map(x=>{
+  let line='• *'+x.qty+' x '+x.name+'* — *'+money(x.price*x.qty)+'*';
+  if(x.modifiers?.length){
+   line+=x.modifiers.length===1?'\n   _Media:_ '+x.modifiers[0]:'\n   _Mitad 1:_ '+x.modifiers[0]+'\n   _Mitad 2:_ '+x.modifiers[1];
+  }
+  return line;
+ }).join('\n');
+ const msg='*ZUCCA | NUEVO PEDIDO*\n'+'━━━━━━━━━━━━━━━━━━\n\n'+'*DETALLE DEL PEDIDO*\n'+itemLines+'\n\n'+'━━━━━━━━━━━━━━━━━━\n'+'*RESUMEN*\n'+'Subtotal: '+money(subtotal)+'\n'+(mode==='envio'?'Envío a domicilio: '+money(fee)+'\n':'Retiro en el local: *SIN COSTO*\n')+'*TOTAL: '+money(total)+'*\n\n'+'━━━━━━━━━━━━━━━━━━\n'+'*DATOS DEL CLIENTE*\n'+'Apellido: '+surname+'\n'+'Teléfono: '+customerPhone+'\n'+'Modalidad: '+(mode==='envio'?'Envío a domicilio':'Retiro en el local')+(mode==='envio'?'\nDirección: '+address:'')+'\n\n'+'*FORMA DE PAGO*\n'+paymentText+(notes?'\n\n*INDICACIONES*\n'+notes:'');
+ // Abre WhatsApp primero; registra y limpia solo si la ventana pudo abrirse.
+ const waWindow=window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg),'_blank');
+ if(waWindow){
+  form.submit();
+  cart=[];
+  document.getElementById('customerSurname').value='';
+  document.getElementById('customerPhone').value='';
+  document.getElementById('customerAddress').value='';
+  document.getElementById('cashAmount').value='';
+  document.getElementById('customerNotes').value='';
+  document.querySelector('input[name="deliveryMode"][value="retiro"]').checked=true;
+  document.querySelector('input[name="paymentMode"][value="efectivo"]').checked=true;
+  updatePaymentUI();
+  updateDeliveryUI();
+  renderCart();
+  document.getElementById('cartModal').classList.remove('open');
+ }else{
+  alert('No se pudo abrir WhatsApp. Permití las ventanas emergentes del navegador e intentá nuevamente.');
+ }
 };
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzgg8dJ9jpK1a5Wm4O3Xx5TmYKbkVs3fcFDiZWUfDyO41EZVtsyQt1p3aPPl7qdTu1GgA/exec';
 const adminInfo=document.getElementById('adminInfo');
