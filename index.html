@@ -146,6 +146,19 @@
 .location-kicker{display:block;margin-bottom:3px;color:var(--yellow);font-size:9px;font-weight:800;letter-spacing:1.35px}
 .location-card strong{display:block;color:#f2f2f2;font-size:14px;line-height:1.2;font-weight:700}
 .location-card small{display:block;margin-top:2px;color:#999;font-size:11px;line-height:1.2}
+.store-status{font-weight:900;letter-spacing:.25px;white-space:nowrap}
+.store-status.is-open{color:#8bd39b}
+.store-status.is-closed{color:#f0c45a}
+.repeat-order-panel{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-5px 0 17px;padding:10px 12px;background:#151515;border:1px solid #5d5000;border-radius:10px}
+.repeat-order-panel[hidden]{display:none}
+.repeat-order-button{border:0;border-radius:8px;background:var(--yellow);color:#111;padding:11px 15px;font-size:12px;font-weight:950;letter-spacing:.35px;cursor:pointer}
+.repeat-order-button:disabled{opacity:.55;cursor:wait}
+#repeatOrderHint{color:#aaa;font-size:11px;line-height:1.35}
+@media(max-width:600px){
+ .repeat-order-panel{align-items:stretch;flex-direction:column;gap:7px;margin:-2px 0 13px}
+ .repeat-order-button{width:100%}
+ #repeatOrderHint{text-align:center}
+}
 @media(max-width:600px){
  .location-strip{grid-template-columns:1fr 1fr;gap:7px;margin:0 0 13px}
  .location-card{padding:9px 9px 9px 12px;border-radius:8px}
@@ -190,8 +203,12 @@
 <section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>EL ANTOJO<br><span>TIENE NOMBRE.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><button class="secondary" id="heroCart">ARMAR PEDIDO</button></div></div><div class="hero-art"><strong class="hero-logo">ZUCCA</strong></div></section>
 <section class="location-strip" aria-label="Dirección y horarios del local">
   <div class="location-card"><span class="location-kicker">DÓNDE ESTAMOS</span><strong>Calle 22 entre 47 y 48</strong><small>Colón, Buenos Aires</small></div>
-  <div class="location-card"><span class="location-kicker">HORARIO DE ATENCIÓN</span><strong>19:00 a 23:00 hs.</strong><small>Abierto todos los días</small></div>
+  <div class="location-card"><span class="location-kicker">HORARIO DE ATENCIÓN</span><strong>19:00 a 23:00 hs.</strong><small>Abierto todos los días · <span id="zuccaOpenStatus" class="store-status">CONSULTANDO…</span></small></div>
 </section>
+<div id="repeatOrderPanel" class="repeat-order-panel" hidden>
+  <button id="repeatLastOrder" class="repeat-order-button" type="button" disabled>ACTUALIZANDO MENÚ…</button>
+  <small id="repeatOrderHint">Recuperá tu pedido anterior desde este dispositivo.</small>
+</div>
 <div id="menu">
   <div class="searchbox" role="search">
     <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -252,7 +269,7 @@ let sections=[
 { id:'milanesas',title:'Milanesas',sub:'',items:[['Milanesa de Carne',19000,'Milanesa de carne.'],['Milanesa Napolitana',23000,'Milanesa con jamón, mozzarella y tomate.'],['Milanesa a Caballo',23000,'Milanesa de carne con jamón, queso y huevo frito.'],['Milanesa con Salsa Cheddar',23000,'Milanesa con salsa cheddar.'],['Milanesa Tres Quesos',24000,'Milanesa con tres quesos.'],['Milanesa de Roquefort',23000,'Milanesa de ternera con jamón, salsa y queso roquefort.'],['Milanesa Especial',23000,'Carne de ternera, jamón, salsa, mozzarella y morrón.'],['Milanesa de Rúcula y Parmesano',23000,'Milanesa de ternera con jamón, salsa, queso, rúcula y parmesano.']]},
 { id:'salsas',title:'Salsas',sub:'',items:[['Dip Salsa Cheddar',1500,'Ideal para acompañar tus papas.'],['Dip Salsa Barbacoa',1500,'El compañero ideal para tus papas.'],['Dip Salsa Zucca',1500,'Cremosa, ahumada y ligeramente dulce.']]}
 ];
-let cart=[];const money=n=>'$'+new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Number(n));const catalog=document.getElementById('catalog');
+let cart=[];let publishedMenuReady=false;const money=n=>'$'+new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Number(n));const catalog=document.getElementById('catalog');
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderProductCard(s,p,showSubLabel=false){
  let card=document.createElement('article');card.className='card';
@@ -409,7 +426,7 @@ async function loadPublishedMenu(){
    return (aa<0?99:aa)-(bb<0?99:bb);
   });
   ordered.forEach(cat=>next.push({id:categoryIds[cat]||('cat-'+norm(cat).replace(/[^a-z0-9]+/g,'-')),title:cat,sub:'',items:groups[cat]}));
-  sections=next;renderSections(document.getElementById('search').value);
+  sections=next;publishedMenuReady=true;renderSections(document.getElementById('search').value);updateRepeatOrderButton();
   status.textContent=`Menú actualizado desde Google Sheets · ${records.length} productos`;
   status.className='syncstatus ok';
   return records.length;
@@ -604,6 +621,92 @@ document.querySelectorAll('input[name="deliveryMode"]').forEach(r=>r.addEventLis
 document.querySelectorAll('input[name="paymentMode"]').forEach(r=>r.addEventListener('change',updatePaymentUI));document.getElementById('cashAmount').addEventListener('input',updateCashChange);
 const ORDER_API_URL='https://script.google.com/macros/s/AKfycbxaWeDEawsJyVKBx4mLYRLkk_LDMnUb3SLqADN8c3LsfNp_vOgixb7QV72PwFpEJZ0B5g/exec';
 function makeClientOrderKey(){return 'web-'+Date.now()+'-'+Math.random().toString(36).slice(2,12)}
+const LAST_ORDER_STORAGE_KEY='zucca_last_web_order_v1';
+function updateStoreStatus(){
+ const el=document.getElementById('zuccaOpenStatus');
+ if(!el)return;
+ try{
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const hour=Number(parts.find(x=>x.type==='hour')?.value);
+  const minute=Number(parts.find(x=>x.type==='minute')?.value);
+  const current=hour*60+minute;
+  const isOpen=current>=19*60&&current<23*60;
+  el.textContent=isOpen?'ABIERTO AHORA':'CERRADO · ABRIMOS 19:00';
+  el.classList.toggle('is-open',isOpen);
+  el.classList.toggle('is-closed',!isOpen);
+ }catch(error){
+  el.textContent='HORARIO 19:00 A 23:00';
+  el.classList.remove('is-open','is-closed');
+ }
+}
+function readLastOrderForRepeat(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(LAST_ORDER_STORAGE_KEY)||'null');
+  return saved&&Array.isArray(saved.items)&&saved.items.length?saved.items:null;
+ }catch(error){return null}
+}
+function updateRepeatOrderButton(){
+ const panel=document.getElementById('repeatOrderPanel');
+ const button=document.getElementById('repeatLastOrder');
+ const hint=document.getElementById('repeatOrderHint');
+ if(!panel||!button||!hint)return;
+ const saved=readLastOrderForRepeat();
+ panel.hidden=!saved;
+ if(!saved)return;
+ button.disabled=!publishedMenuReady;
+ button.textContent=publishedMenuReady?'↻ REPETIR MI ÚLTIMO PEDIDO':'ACTUALIZANDO MENÚ…';
+ hint.textContent=publishedMenuReady?'Recuperá tus productos anteriores. Se actualizarán los precios y tendrás que completar tus datos nuevamente.':'Esperá a que se actualicen los precios para repetir el pedido.';
+}
+function saveLastOrderForRepeat(){
+ try{
+  const items=cart.map(x=>({name:String(x.name),qty:Number(x.qty),modifiers:Array.isArray(x.modifiers)?x.modifiers.slice():[]}));
+  if(!items.length)return;
+  localStorage.setItem(LAST_ORDER_STORAGE_KEY,JSON.stringify({savedAt:Date.now(),items}));
+  updateRepeatOrderButton();
+ }catch(error){console.warn('No se pudo guardar el último pedido en este dispositivo:',error)}
+}
+function findCurrentMenuProduct(name,sectionId=''){
+ const search=norm(name);
+ const candidates=sections.filter(section=>!sectionId||section.id===sectionId);
+ for(const section of candidates){
+  const found=(section.items||[]).find(item=>norm(item[0])===search);
+  if(found)return found;
+ }
+ return null;
+}
+function repeatLastOrder(){
+ const saved=readLastOrderForRepeat();
+ if(!saved){updateRepeatOrderButton();return}
+ if(!publishedMenuReady){alert('Todavía estamos actualizando el menú. Probá nuevamente en unos segundos.');return}
+ if(cart.length&&!confirm('Esto reemplazará los productos que ya tenés en el carrito por tu último pedido. ¿Continuar?'))return;
+ const restored=[],unavailable=[];
+ saved.forEach(item=>{
+  const qty=Math.max(1,Math.floor(Number(item.qty)||1));
+  const modifiers=Array.isArray(item.modifiers)?item.modifiers.map(String):[];
+  const itemName=String(item.name||'');
+  let current=null,price=null,name=itemName;
+  if(norm(itemName)==='media pizza'&&modifiers.length===1){
+   const variety=findCurrentMenuProduct(modifiers[0],'pizzas');
+   if(variety&&variety[4]!==false&&variety[1]!=null&&Number(variety[1])>0){current=variety;price=pizzaHalfPrice(Number(variety[1]));}
+  }else if(norm(itemName)==='pizza mitad y mitad'&&modifiers.length===2){
+   const first=findCurrentMenuProduct(modifiers[0],'pizzas');
+   const second=findCurrentMenuProduct(modifiers[1],'pizzas');
+   if(first&&second&&first[4]!==false&&second[4]!==false&&first[1]!=null&&second[1]!=null&&Number(first[1])>0&&Number(second[1])>0){current=first;price=pizzaHalfPrice(Number(first[1]))+pizzaHalfPrice(Number(second[1]));}
+  }else{
+   current=findCurrentMenuProduct(itemName);
+   if(current&&current[4]!==false&&current[1]!=null&&Number(current[1])>0)price=Number(current[1]);
+  }
+  if(!current||price==null){unavailable.push(itemName+(modifiers.length?' ('+modifiers.join(' + ')+')':''));return}
+  const modifierKey=modifiers.slice().sort().join('||');
+  restored.push({name,price,qty,modifiers,modifierKey});
+ });
+ if(!restored.length){alert('Los productos de tu último pedido ya no están disponibles en el menú. Armá uno nuevo desde la web.');return}
+ cart=restored;
+ renderCart();
+ openCart();
+ if(unavailable.length)alert('Estos productos ya no están disponibles y no se agregaron:\n\n'+unavailable.join('\n'));
+}
+document.getElementById('repeatLastOrder').addEventListener('click',repeatLastOrder);
 document.getElementById('sendOrder').onclick=()=>{
  const waPhone=(localStorage.getItem('zucca_whatsapp')||'5492473457475').replace(/\D/g,'');
  let surname=document.getElementById('customerSurname').value.trim();
@@ -679,6 +782,7 @@ document.getElementById('sendOrder').onclick=()=>{
  // Abre WhatsApp primero; registra y limpia solo si la ventana pudo abrirse.
  const waWindow=window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg),'_blank');
  if(waWindow){
+  saveLastOrderForRepeat();
   form.submit();
   cart=[];
   document.getElementById('customerSurname').value='';
@@ -716,7 +820,7 @@ adminInfo.addEventListener('click',()=>{
  window.open(ADMIN_URL,'_blank');
  adminInfo.classList.remove('visible');
 });
-renderSections();renderCart();updatePaymentUI();
+renderSections();renderCart();updatePaymentUI();updateStoreStatus();updateRepeatOrderButton();setInterval(updateStoreStatus,60000);
 const refreshButton=document.getElementById('refreshMenu');
 refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;
