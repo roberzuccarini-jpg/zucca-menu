@@ -37,7 +37,7 @@ h1 span,.accent{color:var(--yellow)}
 .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .photo-card{margin:0;overflow:hidden;border:1px solid #343434;border-radius:12px;background:#111}
 .photo-card img{display:block;width:100%;height:270px;object-fit:cover}
-.photo-card figcaption{display:none}.render-card{position:relative}.render-label{position:absolute;left:12px;bottom:12px;padding:8px 11px;border-radius:6px;background:#080808e8;border:1px solid #6b5c00;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:1px}
+.photo-card figcaption{display:block;padding:12px 14px;color:#d1d1d1;font-size:13px;line-height:1.45;border-top:1px solid #292929}.render-card{position:relative}.render-label{position:absolute;left:12px;bottom:12px;padding:8px 11px;border-radius:6px;background:#080808e8;border:1px solid #6b5c00;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:1px}
 .photo-card.featured{grid-column:1/-1}
 .photo-card.featured img{height:360px;object-position:center 54%}
 @media(max-width:650px){.photo-section{padding:26px 0 30px}.photo-heading{display:block}.photo-heading p{margin-top:10px}.photo-grid{grid-template-columns:1fr;gap:10px}.photo-card img{height:auto;aspect-ratio:4/3}.photo-card.featured{grid-column:auto}.photo-card.featured img{height:auto;aspect-ratio:4/3}}
@@ -57,14 +57,14 @@ h1 span,.accent{color:var(--yellow)}
 
   <section class="photo-section" aria-label="Fotos del local original de Zucca">
     <div class="photo-heading">
-      <div><div class="story-tag">LOS COMIENZOS</div><h2>El Zucca de siempre</h2></div>
+      <div><div class="story-tag">LOS COMIENZOS</div><h2>Zucca en sus inicios</h2></div>
     </div>
     <div class="photo-grid">
-      <figure class="photo-card"><img src="local-viejo-01.jpeg" alt="Vista del interior del primer local de Zucca" loading="lazy"></figure>
-      <figure class="photo-card"><img src="local-viejo-02.jpeg" alt="Vista de la cocina y el espacio interior del local viejo" loading="lazy"></figure>
-      <figure class="photo-card"><img src="local-viejo-03.jpeg" alt="Otra vista del interior de la cocina del primer Zucca" loading="lazy"></figure>
-      <figure class="photo-card"><img src="local-viejo-04.jpeg" alt="Mesada de acero inoxidable y zona de preparación del local anterior" loading="lazy"></figure>
-      <figure class="photo-card featured"><img src="local-viejo-05.jpeg" alt="Fachada del primer local de Zucca" loading="lazy"></figure>
+      <figure class="photo-card"><img src="local-viejo-01.jpeg" alt="Vista del interior del primer local de Zucca" loading="lazy"><figcaption>Así era nuestro primer espacio: el lugar donde empezó a tomar forma Zucca</figcaption></figure>
+      <figure class="photo-card"><img src="local-viejo-02.jpeg" alt="Vista de la cocina y el espacio interior del local viejo" loading="lazy"><figcaption>Una cocina pequeña, donde cada rincón se aprovechaba para poder trabajar</figcaption></figure>
+      <figure class="photo-card"><img src="local-viejo-03.jpeg" alt="Otra vista del interior de la cocina del primer Zucca" loading="lazy"><figcaption>Con lo que teníamos, fuimos creciendo pedido a pedido</figcaption></figure>
+      <figure class="photo-card"><img src="local-viejo-04.jpeg" alt="Mesada de acero inoxidable y zona de preparación del local anterior" loading="lazy"><figcaption>El espacio de trabajo que nos acompañó durante nuestros primeros años</figcaption></figure>
+      <figure class="photo-card featured"><img src="local-viejo-05.jpeg" alt="Fachada del primer local de Zucca" loading="lazy"><figcaption>El local de siempre, donde empezó esta historia y desde donde seguimos construyendo lo que viene</figcaption></figure>
     </div>
   </section>
 
@@ -73,9 +73,9 @@ h1 span,.accent{color:var(--yellow)}
       <div><div class="story-tag">UNA NUEVA ETAPA</div><h2>El nuevo Zucca · Proyecto futuro</h2></div>
     </div>
     <div class="photo-grid">
-      <figure class="photo-card"><img src="obra-nuevo-01.jpeg" alt="Avance de obra del nuevo Zucca, con mobiliario y sectores interiores en construcción" loading="lazy"></figure>
-      <figure class="photo-card"><img src="obra-nuevo-02.jpeg" alt="Avance de obra del nuevo local Zucca, con aberturas y cielorraso en instalación" loading="lazy"></figure>
-      <figure class="photo-card featured render-card"><img src="render-nuevo-zucca.jpeg" alt="Render ilustrativo de cómo proyectamos la futura fachada del nuevo Zucca" loading="lazy"><span class="render-label">PROYECTO · IMAGEN DEL FUTURO LOCAL</span></figure>
+      <figure class="photo-card"><img src="obra-nuevo-01.jpeg" alt="Avance de obra del nuevo Zucca, con mobiliario y sectores interiores en construcción" loading="lazy"><figcaption>La obra avanza: empezamos a darle forma al espacio que soñamos</figcaption></figure>
+      <figure class="photo-card"><img src="obra-nuevo-02.jpeg" alt="Avance de obra del nuevo local Zucca, con aberturas y cielorraso en instalación" loading="lazy"><figcaption>Cada etapa suma algo nuevo a este proyecto que construimos paso a paso</figcaption></figure>
+      <figure class="photo-card featured render-card"><img src="render-nuevo-zucca.jpeg" alt="Render ilustrativo de cómo proyectamos la futura fachada del nuevo Zucca" loading="lazy"><span class="render-label">PROYECTO · IMAGEN DEL FUTURO LOCAL</span><figcaption>Así imaginamos el Zucca que viene. Esta imagen es un render del proyecto futuro, no una fotografía de la obra terminada</figcaption></figure>
     </div>
   </section>
 </main>
