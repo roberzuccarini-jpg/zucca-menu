@@ -28,7 +28,13 @@
 .add-toast-text{min-width:0;line-height:1.35;overflow-wrap:anywhere}
 .add-toast button{flex:none;border:0;border-radius:8px;background:var(--yellow);color:#111;font-size:11px;font-weight:900;padding:9px 11px;white-space:nowrap}
 @media(max-width:420px){.add-toast{bottom:12px;gap:8px;padding:9px 10px;font-size:12px}.add-toast button{padding:8px 9px;font-size:10px}}
-@media(max-width:600px){.card{background:rgba(18,18,18,.96)}.hero-art{background:rgba(15,15,15,.94)}.search,.field{background:rgba(22,22,22,.97)}.section{scroll-margin-top:72px}}@media(max-width:600px){body{background-size:100% 100svh;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}}</style>
+@media(max-width:600px){.card{background:rgba(18,18,18,.96)}.hero-art{background:rgba(15,15,15,.94)}.search,.field{background:rgba(22,22,22,.97)}.section{scroll-margin-top:72px}}@media(max-width:600px){body{background-size:100% 100svh;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}}
+/* Acceso discreto a Nuestra historia, junto al carrito */
+.story-header-link{color:#aaa;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.2px;white-space:nowrap;padding:8px 3px;opacity:.82;transition:color .2s,opacity .2s}
+.story-header-link:hover{color:var(--yellow);opacity:1}
+@media(max-width:850px){.story-header-link{font-size:10px;padding:7px 2px}}
+@media(max-width:600px){.nav{gap:8px}.story-header-link{font-size:9px;letter-spacing:0;padding:6px 0}.cartbtn{padding:10px 9px;font-size:11px;white-space:nowrap}.brand{font-size:25px}.brand small{font-size:8px;letter-spacing:1.5px}}
+</style>
 <style id="zucca-category-highlights">
 /* Categorías más visibles: etiqueta amarilla tipo pincelada, sin alterar el catálogo */
 .section{
@@ -218,9 +224,9 @@
 
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a><a href="historia.html">NUESTRA HISTORIA</a></nav><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a></nav><a class="story-header-link" href="historia.html">Nuestra historia ↗</a><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
 <main class="wrap" id="inicio">
-<section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>EL ANTOJO<br><span>TIENE NOMBRE.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><button class="recommend-cta" id="recommendSomething" type="button">SORPRENDEME ✦</button><a class="secondary story-mobile" href="historia.html">NUESTRA HISTORIA ↗</a></div></div><div class="hero-art"><strong class="hero-logo">ZUCCA</strong></div></section>
+<section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>EL ANTOJO<br><span>TIENE NOMBRE.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><button class="recommend-cta" id="recommendSomething" type="button">SORPRENDEME ✦</button></div></div><div class="hero-art"><strong class="hero-logo">ZUCCA</strong></div></section>
 <section class="location-strip" aria-label="Dirección y horarios del local">
   <div class="location-card"><span class="location-kicker">DÓNDE ESTAMOS</span><strong>Calle 22 entre 47 y 48</strong><small>Colón, Buenos Aires</small></div>
   <div class="location-card"><span class="location-kicker">HORARIO DE ATENCIÓN</span><strong>19:00 a 23:00 hs.</strong><small>Abierto todos los días · <span id="zuccaOpenStatus" class="store-status">CONSULTANDO…</span></small></div>
