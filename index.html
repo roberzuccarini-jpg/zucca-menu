@@ -466,6 +466,7 @@ async function loadPublishedMenu(){
   });
   ordered.forEach(cat=>next.push({id:categoryIds[cat]||('cat-'+norm(cat).replace(/[^a-z0-9]+/g,'-')),title:cat,sub:'',items:groups[cat]}));
   sections=next;publishedMenuReady=true;renderSections(document.getElementById('search').value);updateRepeatOrderButton();
+  loadDynamicTopProducts();
   status.textContent=`Menú actualizado desde Google Sheets · ${records.length} productos`;
   status.className='syncstatus ok';
   return records.length;
@@ -476,6 +477,43 @@ async function loadPublishedMenu(){
   return 0;
  }
 }
+// Actualiza el TOP con las unidades de productos registradas en Detalle pedidos.
+// Se consulta en cada carga/actualización del menú y no depende de la columna Destacado.
+let zuccaTopRequestNumber=0;
+function loadDynamicTopProducts(){
+ if(!ORDER_API_URL||ORDER_API_URL.includes('PEGAR_URL_'))return;
+ const callback='zuccaTopCallback'+(++zuccaTopRequestNumber);
+ const script=document.createElement('script');
+ const cleanup=()=>{
+  try{delete window[callback]}catch(error){window[callback]=undefined}
+  if(script.parentNode)script.parentNode.removeChild(script);
+ };
+ window[callback]=data=>{
+  cleanup();
+  if(!data||data.ok!==true||!Array.isArray(data.items)||!data.items.length)return;
+  const menuProducts=sections.filter(section=>section.id!=='top').flatMap(section=>section.items||[]);
+  const ranked=[];
+  data.items.forEach(row=>{
+   const name=norm(row&&row.name||'');
+   if(!name)return;
+   const product=menuProducts.find(item=>norm(item[0])===name&&item[4]!==false);
+   if(product&&!ranked.some(item=>norm(item[0])===name))ranked.push(product);
+  });
+  const topItems=ranked.slice(0,8);
+  if(!topItems.length)return;
+  sections=[
+   {id:'top',title:'Top más pedidos de Zucca',sub:'Los más pedidos según los pedidos iniciados desde la web.',items:topItems},
+   ...sections.filter(section=>section.id!=='top')
+  ];
+  const search=document.getElementById('search');
+  renderSections(search?search.value:'');
+  updateRepeatOrderButton();
+ };
+ script.onerror=cleanup;
+ script.src=ORDER_API_URL+'?top=1&callback='+encodeURIComponent(callback)+'&_zucca_top_refresh='+Date.now();
+ document.head.appendChild(script);
+}
+
 let pendingComboProduct=null;
 function isComboProduct(p){return norm(p?.[0]||'')==='pizzanesa combinada'}
 function getAvailableComboVarieties(){
