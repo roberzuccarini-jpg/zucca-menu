@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Mirá los Reels de Zucca: hamburguesas, pizzanesas, sándwiches y más.">
-<title>Reels | Zucca</title>
+<meta name="description" content="Tentate con los videos de Zucca: hamburguesas, pizzanesas, sándwiches y mucho más.">
+<title>Tentate con Zucca</title>
 <style>
 :root{--bg:#080808;--yellow:#f5d400;--white:#f7f7f7;--muted:#b9b9b9;--line:#343434}
 *{box-sizing:border-box}
@@ -27,7 +27,9 @@ h1 span{color:var(--yellow)}
 .lead{color:#d1d1d1;font-size:clamp(16px,2vw,19px);line-height:1.6;margin:0;max-width:660px}
 .reels-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .reel-card{min-width:0;border:1px solid #343434;border-radius:14px;background:#111;padding:14px;overflow:hidden}
-.reel-number{color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:2px;margin:2px 0 12px}
+.reel-number{color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:2px;margin:2px 0 8px}
+.reel-title{font-size:22px;line-height:1.12;letter-spacing:-.5px;margin:0 0 7px;color:var(--white)}
+.reel-description{font-size:13px;line-height:1.4;color:var(--muted);margin:0 0 13px}
 .reel-embed{display:flex;justify-content:center;align-items:flex-start;width:100%;overflow:hidden;border-radius:10px;background:#fff;min-height:160px}
 .reel-embed .instagram-media{margin:0 auto!important;max-width:540px!important;width:100%!important}
 .open-reel{display:flex;align-items:center;justify-content:center;margin-top:12px;padding:12px;border:1px solid #6b5c00;border-radius:8px;color:var(--yellow);text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.6px}
@@ -36,7 +38,7 @@ h1 span{color:var(--yellow)}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#999;text-align:center;font-size:11px;line-height:1.7}
 footer b{color:var(--yellow);letter-spacing:1px}
 @media(max-width:760px){.reels-grid{grid-template-columns:1fr;gap:16px}}
-@media(max-width:650px){.wrap{padding:0 16px}.nav{height:64px}.brand{font-size:26px}.back{padding:10px 11px;font-size:10px}.intro{padding:42px 0 24px}h1{letter-spacing:-2.5px}.reel-card{padding:10px}.reel-card{padding:0}.reel-number{margin:12px 12px}.reel-embed .instagram-media{min-width:326px!important}.open-reel{margin:10px}}
+@media(max-width:650px){.wrap{padding:0 16px}.nav{height:64px}.brand{font-size:26px}.back{padding:10px 11px;font-size:10px}.intro{padding:42px 0 24px}h1{letter-spacing:-2.5px}.reel-card{padding:10px}.reel-card{padding:0}.reel-number{margin:12px 12px 8px}.reel-title,.reel-description{margin-left:12px;margin-right:12px}.reel-embed .instagram-media{min-width:326px!important}.open-reel{margin:10px}}
 </style>
 </head>
 <body>
@@ -47,12 +49,14 @@ footer b{color:var(--yellow);letter-spacing:1px}
 <main class="wrap">
   <section class="intro">
     <div class="kicker">ZUCCA EN MOVIMIENTO</div>
-    <h1>NUESTROS <span>REELS</span></h1>
-    <p class="lead">Mirá nuestros videos y conocé un poco más de lo que hacemos en Zucca.</p>
+    <h1><span>TENTATE</span></h1>
+    <p class="lead">Mirá, tentate y elegí tu próximo antojo de Zucca.</p>
   </section>
-  <section class="reels-grid" aria-label="Reels de Zucca">
+  <section class="reels-grid" aria-label="Videos de Zucca">
       <article class="reel-card">
         <div class="reel-number">REEL 01</div>
+        <h2 class="reel-title">No lo mires</h2>
+        <p class="reel-description">Sándwich de ternera</p>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgOTW1usMF4/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
@@ -64,6 +68,8 @@ footer b{color:var(--yellow);letter-spacing:1px}
       </article>
       <article class="reel-card">
         <div class="reel-number">REEL 02</div>
+        <h2 class="reel-title">Mirá esta bomba</h2>
+        <p class="reel-description">Sándwich de tres quesos</p>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfIms-_Me65/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
@@ -75,6 +81,8 @@ footer b{color:var(--yellow);letter-spacing:1px}
       </article>
       <article class="reel-card">
         <div class="reel-number">REEL 03</div>
+        <h2 class="reel-title">Un clásico que no falla</h2>
+        <p class="reel-description">Juanacho</p>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DekjhHyxsc9/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
@@ -86,6 +94,7 @@ footer b{color:var(--yellow);letter-spacing:1px}
       </article>
       <article class="reel-card">
         <div class="reel-number">REEL 04</div>
+        <h2 class="reel-title">Cuando la pizzanesa es buena, el cuchillo sobra</h2>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdugBYRxty3/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
@@ -97,6 +106,7 @@ footer b{color:var(--yellow);letter-spacing:1px}
       </article>
       <article class="reel-card">
         <div class="reel-number">REEL 05</div>
+        <h2 class="reel-title">Hay lomos… y después está el Lomo Zucca</h2>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdcgfOZRsx4/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
@@ -108,6 +118,7 @@ footer b{color:var(--yellow);letter-spacing:1px}
       </article>
       <article class="reel-card">
         <div class="reel-number">REEL 06</div>
+        <h2 class="reel-title">No le des Play si tenés hambre</h2>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dc1yussRHER/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
@@ -119,6 +130,7 @@ footer b{color:var(--yellow);letter-spacing:1px}
       </article>
       <article class="reel-card">
         <div class="reel-number">REEL 07</div>
+        <h2 class="reel-title">Como Messi, ¡la más grande!</h2>
         <div class="reel-embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dcj4hOvR0T1/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
             <div style="padding:16px;">
