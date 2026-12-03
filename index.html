@@ -1252,23 +1252,45 @@ function renderZuccaReviews(data){
     article.append(head,date,comment);list.append(article);
   });
 }
-function loadZuccaReviews(){
-  const callback='zuccaReviewsCallback_'+Date.now();
+let zuccaReviewsLoading=false;
+function loadZuccaReviews(attempt=1){
+  if(zuccaReviewsLoading)return;
+  zuccaReviewsLoading=true;
+  const callback='zuccaReviewsCallback_'+Date.now()+'_'+attempt;
   const script=document.createElement('script');
   let finished=false;
+  let timeoutId;
   const cleanup=()=>{
     if(finished)return;
     finished=true;
+    window.clearTimeout(timeoutId);
     try{delete window[callback]}catch(error){window[callback]=undefined}
     script.remove();
   };
-  window[callback]=data=>{renderZuccaReviews(data);cleanup()};
-  script.onerror=()=>{renderZuccaReviews({ok:false});cleanup()};
+  const retryOrFail=()=>{
+    if(finished)return;
+    cleanup();
+    if(attempt<3){
+      // Reintenta automáticamente si Google Apps Script tarda o falla al primer intento.
+      window.setTimeout(()=>{
+        zuccaReviewsLoading=false;
+        loadZuccaReviews(attempt+1);
+      },attempt===1?1200:2500);
+    }else{
+      zuccaReviewsLoading=false;
+      renderZuccaReviews({ok:false});
+    }
+  };
+  window[callback]=data=>{
+    if(finished)return;
+    cleanup();
+    zuccaReviewsLoading=false;
+    renderZuccaReviews(data);
+  };
+  script.onerror=retryOrFail;
   script.src=ZUCCA_REVIEWS_API+'?reviews=1&callback='+encodeURIComponent(callback)+'&_='+Date.now();
   document.head.append(script);
-  window.setTimeout(()=>{
-    if(!finished){renderZuccaReviews({ok:false});cleanup()}
-  },15000);
+  timeoutId=window.setTimeout(retryOrFail,12000);
 }
 const zuccaReviewForm=document.getElementById('zuccaReviewForm');
 if(zuccaReviewForm){
