@@ -225,9 +225,55 @@
 </style>
 
 
+
+<style id="zucca-reviews-styles">
+/* Opiniones de clientes: diseño integrado con la identidad negra y amarilla de Zucca */
+#opiniones{padding:34px 0 42px;border-top:1px solid rgba(245,212,0,.22);scroll-margin-top:95px}
+#opiniones .reviews-eyebrow{color:var(--yellow);font-size:11px;font-weight:950;letter-spacing:2.5px;text-transform:uppercase}
+#opiniones .reviews-title{margin:8px 0 10px;color:var(--white);font-size:clamp(27px,4vw,38px);font-weight:1000;letter-spacing:-1.1px;line-height:1}
+#opiniones .reviews-title span{color:var(--yellow)}
+#opiniones .reviews-intro{max-width:650px;margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.6}
+.reviews-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px;align-items:start}
+.reviews-panel{min-width:0;padding:21px;background:rgba(21,21,21,.97);border:1px solid #333;border-radius:14px}
+.reviews-panel h3{margin:0 0 15px;color:var(--white);font-size:18px;font-weight:950}
+.reviews-field-label{display:block;margin:13px 0 7px;color:#eee;font-size:12px;font-weight:850}
+.reviews-input,.reviews-textarea{display:block;width:100%;margin:0;padding:12px;background:#090909;color:#fff;border:1px solid #444;border-radius:8px;font:inherit;font-size:14px;outline:none}
+.reviews-input:focus,.reviews-textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(245,212,0,.12)}
+.reviews-textarea{min-height:115px;resize:vertical;line-height:1.5}
+.reviews-star-picker{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px;width:max-content}
+.reviews-star-picker input{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.reviews-star-picker label{margin:0;color:#666;font-size:31px;line-height:1;cursor:pointer;transition:color .15s ease}
+.reviews-star-picker label:hover,.reviews-star-picker label:hover~label,.reviews-star-picker input:checked~label{color:var(--yellow)}
+.reviews-star-picker input:focus-visible+label{outline:2px solid var(--yellow);outline-offset:3px;border-radius:3px}
+.reviews-submit{width:100%;margin-top:17px;padding:13px 15px;border:0;border-radius:8px;background:var(--yellow);color:#090909;font-size:12px;font-weight:1000;letter-spacing:.5px;cursor:pointer}
+.reviews-submit:disabled{opacity:.55;cursor:wait}
+.reviews-note,.reviews-status{margin:11px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+.reviews-status{min-height:18px;color:var(--yellow)}
+.reviews-summary{display:flex;align-items:center;gap:13px;margin-bottom:13px;padding:13px 15px;background:#090909;border:1px solid #292929;border-radius:10px}
+.reviews-average{color:var(--yellow);font-size:34px;font-weight:1000;line-height:1}
+.reviews-summary-stars,.review-card-stars{color:var(--yellow);letter-spacing:2px}
+.reviews-summary small{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.review-card{padding:14px 0;border-top:1px solid #333}
+.review-card:first-child{border-top:0}
+.review-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.review-card-name{color:#fff;font-size:13px;font-weight:900;overflow-wrap:anywhere}
+.review-card-stars{flex:none;font-size:12px;white-space:nowrap}
+.review-card-date{margin-top:4px;color:#888;font-size:10px}
+.review-card-comment{margin:9px 0 0;color:#e5e5e5;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.reviews-empty{margin:0;padding:16px 0;color:var(--muted);font-size:13px;line-height:1.55}
+.reviews-reload{float:right;padding:5px 0;border:0;background:transparent;color:var(--yellow);font-size:10px;font-weight:850;cursor:pointer}
+@media(max-width:700px){
+ #opiniones{padding:26px 0 32px;scroll-margin-top:76px}
+ .reviews-layout{grid-template-columns:1fr;gap:12px}
+ .reviews-panel{padding:17px}
+ #opiniones .reviews-intro{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.reviews-star-picker label{transition:none}}
+</style>
+
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a></nav><a class="story-header-link" href="historia.html">Nuestra historia ↗</a><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a><a href="#opiniones">OPINIONES</a></nav><a class="story-header-link" href="historia.html">Nuestra historia ↗</a><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
 <main class="wrap" id="inicio">
 <section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>EL ANTOJO<br><span>TIENE NOMBRE.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><a class="recommend-cta tentate-cta" href="reels.html">TENTATE ▶</a><button class="recommend-cta" id="recommendSomething" type="button">SORPRENDEME ✦</button></div></div><div class="hero-art"><strong class="hero-logo">ZUCCA</strong></div></section>
 <section class="location-strip" aria-label="Dirección y horarios del local">
@@ -245,8 +291,46 @@
     <button id="clearSearch" class="search-clear" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda" hidden>×</button>
   </div>
   <div id="searchStatus" class="search-status" role="status" aria-live="polite" hidden></div>
-  <div class="syncrow"><div id="syncStatus" class="syncstatus">Conectando con el menú de Zucca…</div><button id="refreshMenu" class="syncbutton" type="button">ACTUALIZAR MENÚ ↻</button></div><div class="chips"><a href="#hamburguesas">Hamburguesas</a><a href="#pizzanesas">Pizzanesas</a><a href="#sandwiches">Sándwiches</a><a href="#pizzas">Pizzas</a><a href="#papas">Papas fritas</a><a href="#milanesas">Milanesas</a><a href="#salsas">Salsas</a><a href="#bebidas">Bebidas</a></div></div>
+  <div class="syncrow"><div id="syncStatus" class="syncstatus">Conectando con el menú de Zucca…</div><button id="refreshMenu" class="syncbutton" type="button">ACTUALIZAR MENÚ ↻</button></div><div class="chips"><a href="#hamburguesas">Hamburguesas</a><a href="#pizzanesas">Pizzanesas</a><a href="#sandwiches">Sándwiches</a><a href="#pizzas">Pizzas</a><a href="#papas">Papas fritas</a><a href="#milanesas">Milanesas</a><a href="#salsas">Salsas</a><a href="#bebidas">Bebidas</a><a href="#opiniones">Opiniones</a></div></div>
 <div id="catalog"></div>
+
+<section id="opiniones" aria-labelledby="reviewsHeading">
+  <div class="reviews-eyebrow">TU OPINIÓN CUENTA</div>
+  <h2 class="reviews-title" id="reviewsHeading">OPINIONES <span>ZUCCA.</span></h2>
+  <p class="reviews-intro">Contanos cómo fue tu experiencia. Tu opinión, tanto lo que te gustó como lo que podemos mejorar, nos ayuda a seguir creciendo y a brindarte cada vez una mejor experiencia en Zucca.</p>
+  <div class="reviews-layout">
+    <section class="reviews-panel" aria-labelledby="reviewFormTitle">
+      <h3 id="reviewFormTitle">Dejá tu opinión</h3>
+      <form id="zuccaReviewForm">
+        <label class="reviews-field-label" for="zuccaReviewName">Nombre o apodo</label>
+        <input class="reviews-input" id="zuccaReviewName" name="name" minlength="2" maxlength="50" required placeholder="¿Cómo te mostramos?" autocomplete="nickname">
+        <span class="reviews-field-label" id="zuccaStarsLabel">Tu calificación</span>
+        <div class="reviews-star-picker" role="radiogroup" aria-labelledby="zuccaStarsLabel">
+          <input type="radio" id="zuccaStar5" name="stars" value="5" required><label for="zuccaStar5" title="5 estrellas" aria-label="5 estrellas">★</label>
+          <input type="radio" id="zuccaStar4" name="stars" value="4"><label for="zuccaStar4" title="4 estrellas" aria-label="4 estrellas">★</label>
+          <input type="radio" id="zuccaStar3" name="stars" value="3"><label for="zuccaStar3" title="3 estrellas" aria-label="3 estrellas">★</label>
+          <input type="radio" id="zuccaStar2" name="stars" value="2"><label for="zuccaStar2" title="2 estrellas" aria-label="2 estrellas">★</label>
+          <input type="radio" id="zuccaStar1" name="stars" value="1"><label for="zuccaStar1" title="1 estrella" aria-label="1 estrella">★</label>
+        </div>
+        <label class="reviews-field-label" for="zuccaReviewComment">Tu comentario</label>
+        <textarea class="reviews-textarea" id="zuccaReviewComment" name="comment" minlength="8" maxlength="1000" required placeholder="Contanos qué te pareció..."></textarea>
+        <button class="reviews-submit" id="zuccaReviewSubmit" type="submit">ENVIAR OPINIÓN</button>
+        <p class="reviews-note">Tu opinión no se publica automáticamente. Primero queda pendiente de revisión. El nombre que escribas será visible si aprobamos el comentario.</p>
+        <p class="reviews-status" id="zuccaReviewStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="reviews-panel" aria-labelledby="publishedReviewsTitle">
+      <button class="reviews-reload" id="zuccaReloadReviews" type="button">ACTUALIZAR ↻</button>
+      <h3 id="publishedReviewsTitle">Lo que dicen de Zucca</h3>
+      <div class="reviews-summary">
+        <div class="reviews-average" id="zuccaReviewAverage">—</div>
+        <div><div class="reviews-summary-stars" id="zuccaReviewAverageStars">☆☆☆☆☆</div><small id="zuccaReviewCount">Cargando opiniones…</small></div>
+      </div>
+      <div id="zuccaReviewsList" aria-live="polite"><p class="reviews-empty">Cargando opiniones aprobadas…</p></div>
+    </section>
+  </div>
+</section>
+
 <div class="footer"><b>ZUCCA</b> · CASA DE COMIDAS<br>Calle 22 entre 47 y 48 · Colón, Buenos Aires<br>Abierto todos los días · 19:00 a 23:00 hs.<br><br>Precios sujetos a actualización. Los pedidos se confirman por WhatsApp.<br><br><button class="adminlink" id="adminInfo">Administración del menú</button></div>
 </main>
 <iframe name="zuccaOrderFrame" id="zuccaOrderFrame" title="Registro de pedido" style="display:none"></iframe><form id="zuccaOrderForm" method="POST" target="zuccaOrderFrame" style="display:none"><input type="hidden" name="payload" id="zuccaOrderPayload"></form>
@@ -1048,4 +1132,116 @@ refreshButton.addEventListener('click',async()=>{
  }
 });
 loadPublishedMenu();
+
+
+// ZUCCA — Opiniones públicas. Backend independiente del registro de pedidos.
+const ZUCCA_REVIEWS_API = 'https://script.google.com/macros/s/AKfycbxGhujEbMjEsJg5FPBG8vQdB4cC2-YcEIfLTEbOtU0XW0wnAW1Z9M31Lg6glx1baE4/exec';
+function getZuccaReviewClientId(){
+  try{
+    let id=localStorage.getItem('zuccaReviewClientId');
+    if(!id){
+      const randomId=(window.crypto&&typeof window.crypto.randomUUID==='function')
+        ?window.crypto.randomUUID()
+        :Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
+      id='zrv-'+randomId;
+      localStorage.setItem('zuccaReviewClientId',id);
+    }
+    return id;
+  }catch(error){
+    // Sin almacenamiento local no se puede aplicar el límite por navegador del backend.
+    return 'zrv-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
+  }
+}
+function formatZuccaReviewDate(value){
+  if(!value)return '';
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?'':date.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+function renderZuccaReviews(data){
+  const list=document.getElementById('zuccaReviewsList');
+  const count=document.getElementById('zuccaReviewCount');
+  if(!list||!count)return;
+  if(!data||!data.ok){
+    list.innerHTML='<p class="reviews-empty">No pudimos cargar las opiniones en este momento. Probá nuevamente más tarde.</p>';
+    count.textContent='No se pudieron cargar';
+    return;
+  }
+  const average=Number(data.average||0);
+  document.getElementById('zuccaReviewAverage').textContent=average.toFixed(1).replace('.',',');
+  const rounded=Math.max(0,Math.min(5,Math.round(average)));
+  document.getElementById('zuccaReviewAverageStars').textContent='★'.repeat(rounded)+'☆'.repeat(5-rounded);
+  count.textContent=(Number(data.count)||0)+' opiniones publicadas';
+  if(!Array.isArray(data.reviews)||!data.reviews.length){
+    list.innerHTML='<p class="reviews-empty">Todavía no hay opiniones publicadas. Podés ser la primera persona en dejar la tuya.</p>';
+    return;
+  }
+  list.replaceChildren();
+  data.reviews.forEach(review=>{
+    const starsCount=Math.max(0,Math.min(5,Number(review.stars)||0));
+    const article=document.createElement('article');article.className='review-card';
+    const head=document.createElement('div');head.className='review-card-head';
+    const name=document.createElement('span');name.className='review-card-name';name.textContent=review.name||'Cliente';
+    const stars=document.createElement('span');stars.className='review-card-stars';stars.textContent='★'.repeat(starsCount)+'☆'.repeat(5-starsCount);
+    head.append(name,stars);
+    const date=document.createElement('div');date.className='review-card-date';date.textContent=formatZuccaReviewDate(review.date);
+    const comment=document.createElement('p');comment.className='review-card-comment';comment.textContent=review.comment||'';
+    article.append(head,date,comment);list.append(article);
+  });
+}
+function loadZuccaReviews(){
+  const callback='zuccaReviewsCallback_'+Date.now();
+  const script=document.createElement('script');
+  let finished=false;
+  const cleanup=()=>{
+    if(finished)return;
+    finished=true;
+    try{delete window[callback]}catch(error){window[callback]=undefined}
+    script.remove();
+  };
+  window[callback]=data=>{renderZuccaReviews(data);cleanup()};
+  script.onerror=()=>{renderZuccaReviews({ok:false});cleanup()};
+  script.src=ZUCCA_REVIEWS_API+'?reviews=1&callback='+encodeURIComponent(callback)+'&_='+Date.now();
+  document.head.append(script);
+  window.setTimeout(()=>{
+    if(!finished){renderZuccaReviews({ok:false});cleanup()}
+  },15000);
+}
+const zuccaReviewForm=document.getElementById('zuccaReviewForm');
+if(zuccaReviewForm){
+  zuccaReviewForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const button=document.getElementById('zuccaReviewSubmit');
+    const status=document.getElementById('zuccaReviewStatus');
+    const name=form.elements.name.value.trim();
+    const comment=form.elements.comment.value.trim();
+    const stars=Number(form.elements.stars.value);
+    if(name.length<2||name.length>50||comment.length<8||comment.length>1000||!Number.isInteger(stars)||stars<1||stars>5){
+      status.textContent='Completá el nombre, elegí una calificación y escribí un comentario de al menos 8 caracteres.';
+      return;
+    }
+    button.disabled=true;button.textContent='ENVIANDO…';status.textContent='';
+    const payload={name,comment,stars,clientId:getZuccaReviewClientId()};
+    try{
+      // Apps Script recibe el parámetro payload. no-cors evita el bloqueo CORS
+      // de la respuesta; por eso solo podemos confirmar el envío de red, no leer
+      // el resultado interno del servidor desde el navegador.
+      await fetch(ZUCCA_REVIEWS_API,{
+        method:'POST',mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:new URLSearchParams({payload:JSON.stringify(payload)})
+      });
+      form.reset();
+      status.textContent='Solicitud enviada. Tu opinión queda pendiente de revisión antes de publicarse.';
+    }catch(error){
+      status.textContent='No pudimos enviar la opinión. Revisá tu conexión e intentá nuevamente.';
+    }finally{
+      button.disabled=false;button.textContent='ENVIAR OPINIÓN';
+    }
+  });
+}
+const zuccaReloadReviews=document.getElementById('zuccaReloadReviews');
+if(zuccaReloadReviews)zuccaReloadReviews.addEventListener('click',loadZuccaReviews);
+loadZuccaReviews();
+
 </script></body></html>
