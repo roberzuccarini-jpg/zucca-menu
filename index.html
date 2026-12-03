@@ -549,9 +549,20 @@ async function loadPublishedMenu(){
   })).filter(x=>x.cat&&x.name);
   if(!records.length)throw new Error('No se encontraron productos con categoría y nombre.');
   const groups={};
-  // El administrador guarda el orden en la columna Orden. Lo respetamos al publicar.
-  records.sort((a,b)=>{if(a.cat!==b.cat)return a.sourceIndex-b.sourceIndex;const ao=Number(a.order)||a.sourceIndex+1,bo=Number(b.order)||b.sourceIndex+1;return ao-bo||a.sourceIndex-b.sourceIndex;});
-  records.forEach(x=>{const key=x.cat; if(!groups[key])groups[key]=[];groups[key].push([x.name,x.price,x.desc,x.photo,x.available,x.sub,x.featured,x.order])});
+  // Agrupamos primero por categoría y ordenamos cada grupo por la columna Orden.
+  // Esto evita comparar entre sí productos de categorías distintas, lo que podía
+  // romper la consistencia del comparador cuando las filas estaban intercaladas.
+  records.forEach(x=>{const key=x.cat; if(!groups[key])groups[key]=[];groups[key].push(x)});
+  Object.keys(groups).forEach(category=>{
+   groups[category].sort((a,b)=>{
+    const ao=Number(a.order),bo=Number(b.order);
+    const hasA=Number.isFinite(ao)&&ao>0,hasB=Number.isFinite(bo)&&bo>0;
+    if(hasA&&hasB&&ao!==bo)return ao-bo;
+    if(hasA!==hasB)return hasA?-1:1;
+    return a.sourceIndex-b.sourceIndex;
+   });
+   groups[category]=groups[category].map(x=>[x.name,x.price,x.desc,x.photo,x.available,x.sub,x.featured,x.order]);
+  });
   const next=[];
   const featured=records.filter(x=>x.featured).sort((a,b)=>(Number(a.topOrder)||999)-(Number(b.topOrder)||999)||a.name.localeCompare(b.name,'es')).map(x=>[x.name,x.price,x.desc,x.photo,x.available,x.sub,x.featured,x.order]);
   if(featured.length)next.push({id:'top',title:'Top más pedidos de Zucca',sub:'Los favoritos de nuestros clientes.',items:featured});
