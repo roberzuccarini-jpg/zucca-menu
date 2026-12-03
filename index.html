@@ -269,11 +269,42 @@
  #opiniones .reviews-intro{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.reviews-star-picker label{transition:none}}
+
+/* Opiniones y encuesta: módulos paralelos en escritorio y apilados en móvil */
+.community-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:22px;align-items:start;margin-top:28px}
+.community-grid>#opiniones,.community-grid>#encuesta{min-width:0;padding:26px 22px 30px;border:1px solid rgba(245,212,0,.22);border-radius:15px;background:rgba(10,10,10,.72);scroll-margin-top:95px}
+.community-grid #opiniones{margin:0}
+.community-grid .reviews-layout{grid-template-columns:1fr;gap:12px}
+.community-grid .reviews-panel{padding:17px}
+#encuesta .survey-eyebrow{color:var(--yellow);font-size:11px;font-weight:950;letter-spacing:2.5px;text-transform:uppercase}
+#encuesta .survey-title{margin:8px 0 10px;color:var(--white);font-size:clamp(24px,3vw,34px);font-weight:1000;letter-spacing:-1px;line-height:1.08}
+#encuesta .survey-title span{color:var(--yellow)}
+#encuesta .survey-intro{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.55}
+.survey-options{display:grid;gap:9px}
+.survey-option{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:1px solid #383838;border-radius:9px;background:#151515;color:#fff;text-align:left;font:inherit;font-size:13px;font-weight:850;cursor:pointer;transition:border-color .15s,background .15s}
+.survey-option:hover,.survey-option:focus-visible{border-color:var(--yellow);outline:none}
+.survey-option[aria-pressed="true"]{border-color:var(--yellow);background:#282300;box-shadow:inset 0 0 0 1px rgba(245,212,0,.18)}
+.survey-option-mark{display:grid;place-items:center;flex:none;width:19px;height:19px;border:1px solid #777;border-radius:50%;color:#111;font-size:12px}
+.survey-option[aria-pressed="true"] .survey-option-mark{border-color:var(--yellow);background:var(--yellow)}
+.survey-vote{width:100%;margin-top:14px;padding:14px;border:0;border-radius:8px;background:var(--yellow);color:#090909;font-size:12px;font-weight:1000;letter-spacing:.6px;cursor:pointer}
+.survey-vote:disabled{opacity:.5;cursor:not-allowed}
+.survey-status{min-height:18px;margin:10px 0 0;color:var(--yellow);font-size:11px;line-height:1.5}
+.survey-results{margin-top:15px}
+.survey-result-row{margin:0 0 14px}
+.survey-result-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;color:#fff;font-size:12px;font-weight:850}
+.survey-result-head span:last-child{color:var(--yellow);font-variant-numeric:tabular-nums}
+.survey-result-track{height:10px;overflow:hidden;border-radius:99px;background:#303030}
+.survey-result-fill{height:100%;border-radius:99px;background:var(--yellow);transition:width .35s ease}
+.survey-total{margin:13px 0 0;padding-top:12px;border-top:1px solid #333;color:var(--muted);font-size:11px}
+.survey-thanks{margin:0 0 16px;padding:12px;border:1px solid rgba(245,212,0,.35);border-radius:9px;background:#191600;color:#fff;font-size:13px;line-height:1.5}
+.survey-change-note{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:900px){.community-grid{grid-template-columns:1fr;gap:14px}.community-grid>#opiniones,.community-grid>#encuesta{padding:22px 17px}}
+@media(max-width:700px){.community-grid{margin-top:20px}.community-grid>#opiniones,.community-grid>#encuesta{scroll-margin-top:76px}}
 </style>
 
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a><a href="#opiniones">OPINIONES</a></nav><a class="story-header-link" href="historia.html">Nuestra historia ↗</a><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a><a href="#opiniones">OPINIONES</a><a href="#encuesta">ENCUESTA</a></nav><a class="story-header-link" href="historia.html">Nuestra historia ↗</a><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
 <main class="wrap" id="inicio">
 <section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>¿TENÉS ANTOJO?<br><span>TENÉS ZUCCA.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><a class="recommend-cta tentate-cta" href="reels.html">TENTATE ▶</a><button class="recommend-cta" id="recommendSomething" type="button">SORPRENDEME ✦</button></div></div><div class="hero-art"><strong class="hero-logo">ZUCCA</strong></div></section>
 <section class="location-strip" aria-label="Dirección y horarios del local">
@@ -291,9 +322,10 @@
     <button id="clearSearch" class="search-clear" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda" hidden>×</button>
   </div>
   <div id="searchStatus" class="search-status" role="status" aria-live="polite" hidden></div>
-  <div class="syncrow"><div id="syncStatus" class="syncstatus">Conectando con el menú de Zucca…</div><button id="refreshMenu" class="syncbutton" type="button">ACTUALIZAR MENÚ ↻</button></div><div class="chips"><a href="#hamburguesas">Hamburguesas</a><a href="#pizzanesas">Pizzanesas</a><a href="#sandwiches">Sándwiches</a><a href="#pizzas">Pizzas</a><a href="#papas">Papas fritas</a><a href="#milanesas">Milanesas</a><a href="#salsas">Salsas</a><a href="#bebidas">Bebidas</a><a href="#opiniones">Opiniones</a></div></div>
+  <div class="syncrow"><div id="syncStatus" class="syncstatus">Conectando con el menú de Zucca…</div><button id="refreshMenu" class="syncbutton" type="button">ACTUALIZAR MENÚ ↻</button></div><div class="chips"><a href="#hamburguesas">Hamburguesas</a><a href="#pizzanesas">Pizzanesas</a><a href="#sandwiches">Sándwiches</a><a href="#pizzas">Pizzas</a><a href="#papas">Papas fritas</a><a href="#milanesas">Milanesas</a><a href="#salsas">Salsas</a><a href="#bebidas">Bebidas</a><a href="#opiniones">Opiniones</a><a href="#encuesta">Encuesta</a></div></div>
 <div id="catalog"></div>
 
+<div class="community-grid">
 <section id="opiniones" aria-labelledby="reviewsHeading">
   <div class="reviews-eyebrow">TU OPINIÓN CUENTA</div>
   <h2 class="reviews-title" id="reviewsHeading">OPINIONES <span>ZUCCA.</span></h2>
@@ -329,7 +361,28 @@
       <div id="zuccaReviewsList" aria-live="polite"><p class="reviews-empty">Cargando opiniones aprobadas…</p></div>
     </section>
   </div>
+
 </section>
+
+<section id="encuesta" aria-labelledby="surveyHeading">
+  <div class="survey-eyebrow">ENCUESTA ZUCCA</div>
+  <h2 class="survey-title" id="surveyHeading">¿CUÁL ES TU PEDIDO <span>FAVORITO?</span></h2>
+  <p class="survey-intro">Elegí tu categoría favorita. Después de votar vas a poder descubrir qué prefieren los demás clientes.</p>
+  <div id="zuccaSurveyVoteArea">
+    <div class="survey-options" id="zuccaSurveyOptions" role="group" aria-label="Elegí tu categoría favorita">
+      <button class="survey-option" type="button" data-category="Hamburguesas" aria-pressed="false"><span class="survey-option-mark"></span>Hamburguesas</button>
+      <button class="survey-option" type="button" data-category="Pizzanesas" aria-pressed="false"><span class="survey-option-mark"></span>Pizzanesas</button>
+      <button class="survey-option" type="button" data-category="Sándwiches" aria-pressed="false"><span class="survey-option-mark"></span>Sándwiches</button>
+      <button class="survey-option" type="button" data-category="Pizzas" aria-pressed="false"><span class="survey-option-mark"></span>Pizzas</button>
+      <button class="survey-option" type="button" data-category="Milanesas" aria-pressed="false"><span class="survey-option-mark"></span>Milanesas</button>
+      <button class="survey-option" type="button" data-category="Papas fritas" aria-pressed="false"><span class="survey-option-mark"></span>Papas fritas</button>
+    </div>
+    <button class="survey-vote" id="zuccaSurveySubmit" type="button" disabled>VOTAR</button>
+    <p class="survey-status" id="zuccaSurveyStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div id="zuccaSurveyResults" class="survey-results" hidden aria-live="polite"></div>
+</section>
+</div>
 
 <div class="footer"><b>ZUCCA</b> · CASA DE COMIDAS<br>Calle 22 entre 47 y 48 · Colón, Buenos Aires<br>Abierto todos los días · 19:00 a 23:00 hs.<br><br>Precios sujetos a actualización. Los pedidos se confirman por WhatsApp.<br><br><button class="adminlink" id="adminInfo">Administración del menú</button></div>
 </main>
@@ -1254,5 +1307,113 @@ if(zuccaReviewForm){
 const zuccaReloadReviews=document.getElementById('zuccaReloadReviews');
 if(zuccaReloadReviews)zuccaReloadReviews.addEventListener('click',loadZuccaReviews);
 loadZuccaReviews();
+
+
+// ZUCCA — Encuesta de categoría favorita. Backend independiente.
+const ZUCCA_SURVEY_API = 'https://script.google.com/macros/s/AKfycbxz9cygnx5MJEtvTnikBj_Qmsp8FY_VwuNzVUHqLEMsJzh8PtZQ_E1JXwL_2zKGeyPk/exec';
+const ZUCCA_SURVEY_CATEGORIES = ['Hamburguesas','Pizzanesas','Sándwiches','Pizzas','Milanesas','Papas fritas'];
+let zuccaSurveyChoice = '';
+function getZuccaSurveyClientId(){
+  try{
+    let id=localStorage.getItem('zuccaSurveyClientId');
+    if(!id){
+      const randomId=(window.crypto&&typeof window.crypto.randomUUID==='function')
+        ?window.crypto.randomUUID()
+        :Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
+      id='zsurvey-'+randomId;
+      localStorage.setItem('zuccaSurveyClientId',id);
+    }
+    return id;
+  }catch(error){
+    return 'zsurvey-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  }
+}
+function renderZuccaSurveyResults(data){
+  const voteArea=document.getElementById('zuccaSurveyVoteArea');
+  const results=document.getElementById('zuccaSurveyResults');
+  if(!voteArea||!results)return;
+  if(!data||!data.ok||!data.voted||!Array.isArray(data.results))return;
+  voteArea.hidden=true;
+  results.hidden=false;
+  const total=Number(data.total)||0;
+  results.replaceChildren();
+  const thanks=document.createElement('p');thanks.className='survey-thanks';
+  thanks.textContent='¡Gracias por votar! Ahora podés ver qué categorías son las favoritas de la comunidad Zucca.';
+  results.append(thanks);
+  data.results.forEach(item=>{
+    const row=document.createElement('div');row.className='survey-result-row';
+    const head=document.createElement('div');head.className='survey-result-head';
+    const name=document.createElement('span');name.textContent=item.category;
+    const pct=document.createElement('span');pct.textContent=(Number(item.percent)||0)+'%';
+    head.append(name,pct);
+    const track=document.createElement('div');track.className='survey-result-track';
+    const fill=document.createElement('div');fill.className='survey-result-fill';
+    fill.style.width=Math.max(0,Math.min(100,Number(item.percent)||0))+'%';
+    track.append(fill);row.append(head,track);results.append(row);
+  });
+  const foot=document.createElement('p');foot.className='survey-total';
+  foot.textContent='Resultados sobre '+total+' '+(total===1?'voto':'votos')+'.';
+  results.append(foot);
+}
+function loadZuccaSurveyResults(){
+  if(!ZUCCA_SURVEY_API||ZUCCA_SURVEY_API.includes('PEGAR_URL_'))return;
+  const callback='zuccaSurveyCallback_'+Date.now()+'_'+Math.floor(Math.random()*10000);
+  const script=document.createElement('script');
+  let finished=false;
+  const cleanup=()=>{
+    if(finished)return;finished=true;
+    try{delete window[callback]}catch(error){window[callback]=undefined}
+    script.remove();
+  };
+  window[callback]=data=>{renderZuccaSurveyResults(data);cleanup()};
+  script.onerror=cleanup;
+  script.src=ZUCCA_SURVEY_API+'?survey=1&clientId='+encodeURIComponent(getZuccaSurveyClientId())+'&callback='+encodeURIComponent(callback)+'&_='+Date.now();
+  document.head.append(script);
+  window.setTimeout(cleanup,12000);
+}
+const zuccaSurveyOptions=document.getElementById('zuccaSurveyOptions');
+if(zuccaSurveyOptions){
+  zuccaSurveyOptions.addEventListener('click',event=>{
+    const button=event.target.closest('[data-category]');
+    if(!button)return;
+    zuccaSurveyChoice=button.dataset.category;
+    zuccaSurveyOptions.querySelectorAll('[data-category]').forEach(option=>{
+      const selected=option===button;
+      option.setAttribute('aria-pressed',selected?'true':'false');
+      const mark=option.querySelector('.survey-option-mark');
+      if(mark)mark.textContent=selected?'✓':'';
+    });
+    document.getElementById('zuccaSurveySubmit').disabled=false;
+  });
+}
+const zuccaSurveySubmit=document.getElementById('zuccaSurveySubmit');
+if(zuccaSurveySubmit){
+  zuccaSurveySubmit.addEventListener('click',async()=>{
+    const status=document.getElementById('zuccaSurveyStatus');
+    if(!ZUCCA_SURVEY_API||ZUCCA_SURVEY_API.includes('PEGAR_URL_')){
+      status.textContent='La encuesta todavía no está conectada. Estamos preparando el sistema.';
+      return;
+    }
+    if(!ZUCCA_SURVEY_CATEGORIES.includes(zuccaSurveyChoice)){
+      status.textContent='Elegí una categoría antes de votar.';
+      return;
+    }
+    zuccaSurveySubmit.disabled=true;zuccaSurveySubmit.textContent='ENVIANDO…';status.textContent='';
+    const payload={category:zuccaSurveyChoice,clientId:getZuccaSurveyClientId()};
+    try{
+      await fetch(ZUCCA_SURVEY_API,{
+        method:'POST',mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:new URLSearchParams({payload:JSON.stringify(payload)})
+      });
+      status.textContent='Voto enviado. Cargando resultados…';
+      window.setTimeout(loadZuccaSurveyResults,900);
+    }catch(error){
+      status.textContent='No pudimos registrar tu voto. Revisá tu conexión e intentá nuevamente.';
+      zuccaSurveySubmit.disabled=false;zuccaSurveySubmit.textContent='VOTAR';
+    }
+  });
+}
+loadZuccaSurveyResults();
 
 </script></body></html>
