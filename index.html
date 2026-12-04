@@ -1240,28 +1240,29 @@ document.getElementById('sendOrder').onclick=()=>{
   paymentBlock,
   ...(notes?['',waBold('INDICACIONES'),notes]:[])
  ].join('\n');
- // Abre WhatsApp primero; registra y limpia solo si la ventana pudo abrirse.
- const waWindow=window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg),'_blank');
- if(waWindow){
-  trackAnalyticsEvent('pedido_iniciado');
-  saveLastOrderForRepeat();
-  form.submit();
-  cart=[];
-  document.getElementById('customerDeliveryInfo').value='';
-  document.getElementById('customerAddress').value='';
-  document.getElementById('customerPhone').value='';
-  
-  document.getElementById('cashAmount').value='';
-  document.getElementById('customerNotes').value='';
-  document.querySelector('input[name="deliveryMode"][value="retiro"]').checked=true;
-  document.querySelector('input[name="paymentMode"][value="efectivo"]').checked=true;
-  updatePaymentUI();
-  updateDeliveryUI();
-  renderCart();
-  document.getElementById('cartModal').classList.remove('open');
- }else{
-  alert('No se pudo abrir WhatsApp. Permití las ventanas emergentes del navegador e intentá nuevamente.');
+ // En iPhone/Safari window.open puede ser bloqueado como ventana emergente.
+ // Se registra el pedido en el iframe oculto y se navega en la misma pestaña
+ // usando el enlace universal de WhatsApp, que puede abrir la app instalada.
+ const whatsappUrl='https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg);
+ trackAnalyticsEvent('pedido_iniciado');
+ saveLastOrderForRepeat();
+ try{form.submit();}catch(error){
+  // El registro no debe impedir que el cliente llegue a WhatsApp.
+  try{if(navigator.sendBeacon)navigator.sendBeacon(ORDER_API_URL,new URLSearchParams({payload:JSON.stringify(orderPayload)}));}catch(beaconError){}
  }
+ cart=[];
+ document.getElementById('customerDeliveryInfo').value='';
+ document.getElementById('customerAddress').value='';
+ document.getElementById('customerPhone').value='';
+ document.getElementById('cashAmount').value='';
+ document.getElementById('customerNotes').value='';
+ document.querySelector('input[name="deliveryMode"][value="retiro"]').checked=true;
+ document.querySelector('input[name="paymentMode"][value="efectivo"]').checked=true;
+ updatePaymentUI();
+ updateDeliveryUI();
+ renderCart();
+ document.getElementById('cartModal').classList.remove('open');
+ window.location.assign(whatsappUrl);
 };
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzgg8dJ9jpK1a5Wm4O3Xx5TmYKbkVs3fcFDiZWUfDyO41EZVtsyQt1p3aPPl7qdTu1GgA/exec';
 const adminInfo=document.getElementById('adminInfo');
