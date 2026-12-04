@@ -402,7 +402,7 @@
    <p>Podés elegir cada extra una sola vez.</p>
    <div id="burgerExtraOptions"></div>
   </div>
-  <div class="combo-hint">Todas las hamburguesas incluyen papas fritas. Los dips incluidos se mantienen según cada receta.</div>
+  <div class="combo-hint">Todas las hamburguesas incluyen papas fritas.</div>
   <div class="burger-modifier-total"><span>Precio final</span><b id="burgerModifierTotal">$0</b></div>
   <div class="combo-error" id="burgerModifierError" aria-live="polite"></div>
   <div class="combo-actions"><button class="secondary" id="cancelBurgerModifier" type="button">CANCELAR</button><button class="primary" id="confirmBurgerModifier" type="button">AGREGAR AL PEDIDO</button></div>
@@ -866,12 +866,12 @@ const BURGER_MODIFIERS={
  'triple cheddar':{remove:[['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]}
 };
 const SANDWICH_MODIFIERS={
- 'juanacho':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'juanacho':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
  'sandwich de ternera':{remove:[['Mayonesa',1],['Rúcula',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
  'sandwich de milanesa':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
- 'sandwich napolitano':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
- 'sandwich de tres quesos':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
- 'sandwich de mila cheddar':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'sandwich napolitano':{remove:[['Mayonesa',1],['Tomate',1],['Jamón',1],['Queso',1],['Salsa',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'sandwich de tres quesos':{remove:[['Mayonesa',1],['Jamón',1],['Queso',1],['Roquefort',1],['Parmesano',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'sandwich de mila cheddar':{remove:[['Mayonesa',1],['Jamón',1],['Queso',1],['Salsa',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
  'sandwich de lomo clasico':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
  'sandwich de lomo al roquefort':{remove:[['Mayonesa',1],['Lechuga',1],['Tomate',1],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]}
 };
