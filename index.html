@@ -852,18 +852,18 @@ function showAddedToast(label){
  addToastTimer=setTimeout(()=>toast.classList.remove('show'),3200);
 }
 const BURGER_MODIFIERS={
- 'big zucca':{remove:[['Salsa cheddar',4],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Lechuga',200],['Tomate',200]]},
- 'clasica zucca':{remove:[['Jamón',1],['Queso',1],['Salsa cheddar',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
- 'doble zucca':{remove:[['Jamón',1],['Queso',1],['Huevo',1],['Salsa cheddar',1]],extras:[['Lechuga',200],['Tomate',200]]},
- 'triple zucca':{remove:[['Jamón',1],['Queso',1],['Salsa cheddar',3]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
- 'cheese zucca':{remove:[['Queso',1],['Salsa cheddar',1]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200],['Dip Salsa Cheddar',1500]]},
- 'doble cheese':{remove:[['Queso',2],['Salsa cheddar',2]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
- 'cheddar one':{remove:[['Cheddar fundido',2],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
- 'cheddar double':{remove:[['Cheddar fundido',4],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
- 'cheddar triple':{remove:[['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500]]},
- 'one cheddar':{remove:[['Cheddar fundido',2],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
- 'double cheddar':{remove:[['Cheddar fundido',4],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
- 'triple cheddar':{remove:[['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500]]}
+ 'big zucca':{remove:[['Salsa cheddar',4],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Lechuga',200],['Tomate',200],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'clasica zucca':{remove:[['Jamón',1],['Queso',1],['Salsa cheddar',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'doble zucca':{remove:[['Jamón',1],['Queso',1],['Huevo',1],['Salsa cheddar',1]],extras:[['Lechuga',200],['Tomate',200],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'triple zucca':{remove:[['Jamón',1],['Queso',1],['Salsa cheddar',3]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'cheese zucca':{remove:[['Queso',1],['Salsa cheddar',1]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'doble cheese':{remove:[['Queso',2],['Salsa cheddar',2]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'cheddar one':{remove:[['Cheddar fundido',2],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'cheddar double':{remove:[['Cheddar fundido',4],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'cheddar triple':{remove:[['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'one cheddar':{remove:[['Cheddar fundido',2],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'double cheddar':{remove:[['Cheddar fundido',4],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]},
+ 'triple cheddar':{remove:[['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500],['Dip Salsa Barbacoa',1500],['Dip Salsa Zucca',1500],['Dip Salsa Ketchup',1500]]}
 };
 let pendingBurgerProduct=null;
 function getBurgerModifierConfig(product){return BURGER_MODIFIERS[norm(product?.[0]||'')]||null}
