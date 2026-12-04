@@ -481,6 +481,17 @@ function renderProductCard(s,p,showSubLabel=false){
  let photo=p[3] && (/^https?:\/\//i.test(p[3]) || /^data:image\/(jpeg|png|webp);base64,/i.test(p[3])) ? `<img src="${esc(p[3])}" alt="${esc(p[0])}" loading="lazy">` : `<div>${fallback}<small>CASA DE COMIDAS</small></div>`;
  let available=p[4]!==false;
  card.innerHTML=`<div class="photo">${photo}</div><div class="info">${showSubLabel&&p[5]?`<div style="color:#c9b400;font-size:10px;font-weight:800;margin-bottom:5px">${esc(p[5])}</div>`:''}<h3>${esc(p[0])}</h3><p class="desc">${esc(p[2]||'')}</p><div class="price">${p[1]===null?'Consultar precio':money(p[1])}</div><button class="add" ${(p[1]===null||!available)?'disabled':''}>${!available?'AGOTADO':p[1]===null?'PRECIO A CONFIRMAR':'AGREGAR +'}</button></div>`;
+ // Si la foto de Google Sheets falla, recupera la imagen local de respaldo del producto.
+ const productImage=card.querySelector('.photo img');
+ if(productImage)productImage.addEventListener('error',()=>{
+  const backup=PRODUCT_PHOTOS[norm(p[0])]||'';
+  if(backup && productImage.dataset.fallbackApplied!=='1'){
+   productImage.dataset.fallbackApplied='1';
+   productImage.src=backup;
+  }else{
+   productImage.replaceWith(Object.assign(document.createElement('div'),{textContent:fallback}));
+  }
+ });
  if(!available)card.querySelector('.add').style.opacity='.5';
  if(p[1]!==null && available)card.querySelector('button').addEventListener('click',()=>{
   trackAnalyticsEvent('interes_producto',p[0]);
@@ -835,15 +846,15 @@ function showAddedToast(label){
  addToastTimer=setTimeout(()=>toast.classList.remove('show'),3200);
 }
 const BURGER_MODIFIERS={
- 'big zucca':{remove:[['Carne',4],['Salsa cheddar',4],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Lechuga',200],['Tomate',200]]},
- 'clasica zucca':{remove:[['Carne',1],['Jamón',1],['Queso',1],['Salsa cheddar',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700]]},
- 'doble zucca':{remove:[['Carne',2],['Jamón',1],['Queso',1],['Huevo',1],['Salsa cheddar',1]],extras:[['Lechuga',200],['Tomate',200]]},
- 'triple zucca':{remove:[['Carne',3],['Jamón',1],['Queso',1],['Salsa cheddar',3]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
- 'cheese zucca':{remove:[['Carne',1],['Queso',1],['Salsa cheddar',1]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
- 'doble cheese':{remove:[['Carne',2],['Queso',2],['Salsa cheddar',2]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
- 'cheddar one':{remove:[['Carne',1],['Cheddar fundido',2],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700]]},
- 'cheddar double':{remove:[['Carne',2],['Cheddar fundido',4],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700]]},
- 'cheddar triple':{remove:[['Carne',3],['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[]}
+ 'big zucca':{remove:[['Salsa cheddar',4],['Jamón',1],['Queso',1],['Huevo',1]],extras:[['Lechuga',200],['Tomate',200]]},
+ 'clasica zucca':{remove:[['Jamón',1],['Queso',1],['Salsa cheddar',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
+ 'doble zucca':{remove:[['Jamón',1],['Queso',1],['Huevo',1],['Salsa cheddar',1]],extras:[['Lechuga',200],['Tomate',200]]},
+ 'triple zucca':{remove:[['Jamón',1],['Queso',1],['Salsa cheddar',3]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
+ 'cheese zucca':{remove:[['Queso',1],['Salsa cheddar',1]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200],['Dip Salsa Cheddar',1500]]},
+ 'doble cheese':{remove:[['Queso',2],['Salsa cheddar',2]],extras:[['Huevo frito',700],['Lechuga',200],['Tomate',200]]},
+ 'cheddar one':{remove:[['Cheddar fundido',2],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
+ 'cheddar double':{remove:[['Cheddar fundido',4],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1]],extras:[['Huevo frito',700],['Dip Salsa Cheddar',1500]]},
+ 'cheddar triple':{remove:[['Cheddar fundido',6],['Cebolla caramelizada',1],['Lechuga',1],['Tomate',1],['Huevo',1]],extras:[['Dip Salsa Cheddar',1500]]}
 };
 let pendingBurgerProduct=null;
 function getBurgerModifierConfig(product){return BURGER_MODIFIERS[norm(product?.[0]||'')]||null}
