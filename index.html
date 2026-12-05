@@ -302,9 +302,25 @@
 @media(max-width:700px){.community-grid{margin-top:20px}.community-grid>#opiniones,.community-grid>#encuesta{scroll-margin-top:76px}}
 </style>
 
+<style id="zucca-navidad-temporal">
+/* Edicion navidena visible, temporal y liviana */
+.top{position:sticky;isolation:isolate}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;z-index:5;background:radial-gradient(ellipse at 5% 0%,transparent 0 28px,#47734b 29px 31px,transparent 32px),radial-gradient(ellipse at 20% 0%,transparent 0 28px,#47734b 29px 31px,transparent 32px),radial-gradient(ellipse at 40% 0%,transparent 0 28px,#47734b 29px 31px,transparent 32px),radial-gradient(ellipse at 60% 0%,transparent 0 28px,#47734b 29px 31px,transparent 32px),radial-gradient(ellipse at 80% 0%,transparent 0 28px,#47734b 29px 31px,transparent 32px),radial-gradient(ellipse at 98% 0%,transparent 0 28px,#47734b 29px 31px,transparent 32px);opacity:.95}
+.top::after{content:"";position:absolute;z-index:6;pointer-events:none;left:0;right:0;top:11px;height:9px;background:radial-gradient(circle at 3% 4px,#f7d66a 0 4px,transparent 5px),radial-gradient(circle at 13% 4px,#d64b3f 0 4px,transparent 5px),radial-gradient(circle at 23% 4px,#f7d66a 0 4px,transparent 5px),radial-gradient(circle at 33% 4px,#4c9a62 0 4px,transparent 5px),radial-gradient(circle at 43% 4px,#f7d66a 0 4px,transparent 5px),radial-gradient(circle at 53% 4px,#d64b3f 0 4px,transparent 5px),radial-gradient(circle at 63% 4px,#f7d66a 0 4px,transparent 5px),radial-gradient(circle at 73% 4px,#4c9a62 0 4px,transparent 5px),radial-gradient(circle at 83% 4px,#f7d66a 0 4px,transparent 5px),radial-gradient(circle at 93% 4px,#d64b3f 0 4px,transparent 5px);filter:drop-shadow(0 0 4px #e7c45b)}
+.brand{position:relative}
+.brand::after{content:"🎄";position:absolute;right:-25px;top:-10px;font-size:19px;filter:drop-shadow(0 0 5px #d5a83c)}
+.zucca-xmas-strip{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:14px;padding:15px 14px;background:linear-gradient(100deg,#102317,#241b08 28%,#3a2a0c 50%,#241b08 72%,#102317);border-top:1px solid #54744c;border-bottom:2px solid #c59b3c;color:#ffe39a;text-align:center;font-size:13px;font-weight:900;letter-spacing:1.5px;text-shadow:0 1px 8px #d2a33a;box-shadow:0 4px 18px #0008}
+.zucca-xmas-strip .xmas-star{color:#fff0b2;font-size:19px;text-shadow:0 0 10px #f6d46c}
+.zucca-xmas-strip::before,.zucca-xmas-strip::after{content:"✧  ✦  ✧";color:#d8bd70;font-size:13px;letter-spacing:5px}
+.hero{position:relative}
+.hero::after{content:"✦  ❄  ✦";position:absolute;right:2%;top:8%;color:#d8b65b;font-size:23px;letter-spacing:8px;opacity:.72;text-shadow:0 0 12px #c69a37;pointer-events:none}
+@media(max-width:700px){.top::before{height:14px}.top::after{top:9px;height:8px}.brand::after{right:-22px;top:-8px;font-size:16px}.zucca-xmas-strip{font-size:10px;letter-spacing:.8px;padding:12px 6px;gap:5px}.zucca-xmas-strip::before,.zucca-xmas-strip::after{font-size:9px;letter-spacing:2px}.hero::after{font-size:17px;right:3%;top:4%}}
+@media(prefers-reduced-motion:no-preference){.zucca-xmas-strip .xmas-star{animation:xmasGlow 2.8s ease-in-out infinite alternate}@keyframes xmasGlow{from{opacity:.65;text-shadow:0 0 3px #f6d46c}to{opacity:1;text-shadow:0 0 13px #f6d46c}}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="#inicio">ZUCCA<small>CASA DE COMIDAS</small></a><nav class="navlinks"><a href="#hamburguesas">HAMBURGUESAS</a><a href="#pizzanesas">PIZZANESAS</a><a href="#sandwiches">SÁNDWICHES</a><a href="#pizzas">PIZZAS</a><a href="#papas">PAPAS</a><a href="#milanesas">MILANESAS</a><a href="#salsas">SALSAS</a><a href="#bebidas">BEBIDAS</a><a href="#opiniones">OPINIONES</a><a href="#encuesta">ENCUESTA</a></nav><a class="story-header-link" href="historia.html">Nuestra historia ↗</a><button class="cartbtn" id="openCart">MI PEDIDO <span id="cartCount">0</span></button></div></header>
+<div class="zucca-xmas-strip" aria-label="Decoracion navidena"><span class="xmas-star">✦</span><span>🎄 LA NAVIDAD SE DISFRUTA CON ZUCCA 🎁</span><span class="xmas-star">✦</span></div>
 <main class="wrap" id="inicio">
 <section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>¿TENÉS ANTOJO?<br><span>TENÉS ZUCCA.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><a class="recommend-cta tentate-cta" href="reels.html">TENTATE ▶</a><button class="recommend-cta" id="recommendSomething" type="button">SORPRENDEME ✦</button></div></div><div class="hero-art"><strong class="hero-logo">ZUCCA</strong></div></section>
 <section class="location-strip" aria-label="Dirección y horarios del local">
