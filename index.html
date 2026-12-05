@@ -342,7 +342,7 @@
 <section class="hero"><div><div class="eyebrow">COLÓN · BUENOS AIRES</div><h1>¿TENÉS ANTOJO?<br><span>TENÉS ZUCCA.</span></h1><p>Hamburguesas, pizzanesas, sándwiches y mucho más. Elegí tus favoritos y armá tu pedido.</p><div class="actions"><a class="primary" href="#menu" style="text-decoration:none">VER MENÚ ↓</a><a class="recommend-cta tentate-cta" href="reels.html">TENTATE ▶</a><button class="recommend-cta" id="recommendSomething" type="button">SORPRENDEME ✦</button></div></div><div class="hero-art"><strong class="hero-logo" role="img" aria-label="Zucca con gorrito de Navidad"></strong></div></section>
 <section class="location-strip" aria-label="Dirección y horarios del local">
   <div class="location-card"><span class="location-kicker">DÓNDE ESTAMOS</span><strong>Calle 22 entre 47 y 48</strong><small>Colón, Buenos Aires</small></div>
-  <div class="location-card"><span class="location-kicker">HORARIO DE ATENCIÓN</span><strong>19:00 a 23:00 hs.</strong><small>Abierto todos los días · <span id="zuccaOpenStatus" class="store-status">CONSULTANDO…</span></small></div>
+  <div class="location-card"><span class="location-kicker">HORARIO DE ATENCIÓN</span><strong id="storeHoursText">19:00 a 23:00 hs.</strong><small>Abierto todos los días · <span id="zuccaOpenStatus" class="store-status">CONSULTANDO…</span></small></div>
 </section>
 <div id="repeatOrderPanel" class="repeat-order-panel" hidden>
   <button id="repeatLastOrder" class="repeat-order-button" type="button" disabled>ACTUALIZANDO MENÚ…</button>
@@ -420,7 +420,7 @@
 <div class="footer"><b class="footer-logo" role="img" aria-label="Zucca con gorrito de Navidad"></b> · CASA DE COMIDAS<br>Calle 22 entre 47 y 48 · Colón, Buenos Aires<br>Abierto todos los días · 19:00 a 23:00 hs.<br><br>Precios sujetos a actualización. Los pedidos se confirman por WhatsApp.<br><br><button class="adminlink" id="adminInfo">Administración del menú</button></div>
 </main>
 <iframe name="zuccaOrderFrame" id="zuccaOrderFrame" title="Registro de pedido" style="display:none"></iframe><form id="zuccaOrderForm" method="POST" target="zuccaOrderFrame" style="display:none"><input type="hidden" name="payload" id="zuccaOrderPayload"></form>
-<div class="modal" id="cartModal"><aside class="drawer"><div class="drawerhead"><h2>Tu pedido</h2><button class="close" id="closeCart">Cerrar ✕</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><label for="customerDeliveryInfo">Tu apellido</label><input class="field" id="customerDeliveryInfo" placeholder="Ej. Pérez" autocomplete="family-name" required><div id="customerAddressWrap" style="display:none"><label for="customerAddress">Dirección de entrega</label><input class="field" id="customerAddress" placeholder="Calle, número y alguna referencia" autocomplete="street-address"><div class="notice">Completá la dirección donde querés recibir el pedido.</div></div><div class="notice" id="customerDeliveryInfoHint">Para retirar por el local, escribí solamente tu apellido.</div><label for="customerPhone">Teléfono de contacto</label><input class="field" id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 2474 123456" required><div class="delivery-box"><label>¿Cómo querés recibir tu pedido?</label><div class="delivery-options"><label class="delivery-option"><input type="radio" name="deliveryMode" value="retiro" checked><span><b>Retiro en el local</b><small>Sin costo de envío</small></span></label><label class="delivery-option"><input type="radio" name="deliveryMode" value="envio"><span><b>Envío a domicilio</b><small>+$2.000</small></span></label></div></div><div id="pickupInfo" class="notice">Retirás tu pedido por el local de Zucca: Calle 22 entre 47 y 48, Colón.</div><div class="delivery-box"><label>¿Cómo vas a pagar?</label><div class="delivery-options"><label class="delivery-option"><input type="radio" name="paymentMode" value="efectivo" checked><span><b>Efectivo</b><small>Pagás al recibir o retirar</small></span></label><label class="delivery-option"><input type="radio" name="paymentMode" value="transferencia"><span><b>Transferencia</b><small>Te pasamos los datos por WhatsApp</small></span></label></div></div><div id="cashPaymentWrap"><label for="cashAmount">¿Con cuánto vas a pagar?</label><input class="field" id="cashAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 30000"><div class="notice" id="cashChangeInfo">Ingresá el importe con el que vas a pagar para calcular el cambio.</div></div><div id="transferPaymentInfo" class="notice" style="display:none">Al enviar el pedido por WhatsApp, te compartimos los datos para realizar la transferencia.</div><div class="summaryline"><span>Subtotal</span><b id="cartSubtotal">$0</b></div><div class="summaryline delivery" id="deliveryFeeRow" style="display:none"><span>Costo de envío</span><b id="deliveryFee">$2.000</b></div><div class="total"><span>Total</span><span id="cartTotal">$0</span></div><label>Indicaciones (opcional)</label><textarea class="field" id="customerNotes" rows="2" placeholder="Aclaraciones del pedido"></textarea><button class="primary" id="sendOrder" style="width:100%">ENVIAR PEDIDO POR WHATSAPP</button><p class="notice">El pedido se enviará a WhatsApp para confirmar disponibilidad, entrega y forma de pago.</p></div></aside></div>
+<div class="modal" id="cartModal"><aside class="drawer"><div class="drawerhead"><h2>Tu pedido</h2><button class="close" id="closeCart">Cerrar ✕</button></div><div id="cartItems"></div><div id="checkout" style="display:none"><label for="customerDeliveryInfo">Tu apellido</label><input class="field" id="customerDeliveryInfo" placeholder="Ej. Pérez" autocomplete="family-name" required><div id="customerAddressWrap" style="display:none"><label for="customerAddress">Dirección de entrega</label><input class="field" id="customerAddress" placeholder="Calle, número y alguna referencia" autocomplete="street-address"><div class="notice">Completá la dirección donde querés recibir el pedido.</div></div><div class="notice" id="customerDeliveryInfoHint">Para retirar por el local, escribí solamente tu apellido.</div><label for="customerPhone">Teléfono de contacto</label><input class="field" id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 2474 123456" required><div class="delivery-box"><label>¿Cómo querés recibir tu pedido?</label><div class="delivery-options"><label class="delivery-option"><input type="radio" name="deliveryMode" value="retiro" checked><span><b>Retiro en el local</b><small>Sin costo de envío</small></span></label><label class="delivery-option"><input type="radio" name="deliveryMode" value="envio"><span><b>Envío a domicilio</b><small>+$2.000</small></span></label></div></div><div id="pickupInfo" class="notice">Retirás tu pedido por el local de Zucca: Calle 22 entre 47 y 48, Colón.</div><div class="delivery-box"><label>¿Cómo vas a pagar?</label><div class="delivery-options"><label class="delivery-option"><input type="radio" name="paymentMode" value="efectivo" checked><span><b>Efectivo</b><small>Pagás al recibir o retirar</small></span></label><label class="delivery-option"><input type="radio" name="paymentMode" value="transferencia"><span><b>Transferencia</b><small>Te pasamos los datos por WhatsApp</small></span></label></div></div><div id="cashPaymentWrap"><label for="cashAmount">¿Con cuánto vas a pagar?</label><input class="field" id="cashAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 30000"><div class="notice" id="cashChangeInfo">Ingresá el importe con el que vas a pagar para calcular el cambio.</div></div><div id="transferPaymentInfo" class="notice" style="display:none">Al enviar el pedido por WhatsApp, te compartimos los datos para realizar la transferencia.</div><div class="summaryline"><span>Subtotal</span><b id="cartSubtotal">$0</b></div><div class="summaryline delivery" id="deliveryFeeRow" style="display:none"><span>Costo de envío</span><b id="deliveryFee">$2.000</b></div><div class="total"><span>Total</span><span id="cartTotal">$0</span></div><label>Indicaciones (opcional)</label><textarea class="field" id="customerNotes" rows="2" placeholder="Aclaraciones del pedido"></textarea><button class="primary" id="sendOrder" style="width:100%">ENVIAR PEDIDO POR WHATSAPP</button><p class="notice">Pedidos web: todos los días de 19:00 a 23:00. Viernes y sábados hasta las 23:20. Fuera de ese horario no se pueden enviar pedidos.</p></div></aside></div>
 <div class="combo-modal" id="burgerModifierModal" role="dialog" aria-modal="true" aria-labelledby="burgerModifierTitle">
  <div class="combo-dialog">
   <div class="drawerhead"><h2 id="burgerModifierTitle">Personalizá tu hamburguesa</h2><button class="close" id="closeBurgerModifier" type="button">Cerrar ✕</button></div>
@@ -1120,20 +1120,27 @@ function startAnalyticsTracking(){
 }
 function makeClientOrderKey(){return 'web-'+Date.now()+'-'+Math.random().toString(36).slice(2,12)}
 const LAST_ORDER_STORAGE_KEY='zucca_last_web_order_v1';
+function getStoreSchedule(){
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const day=parts.find(x=>x.type==='weekday')?.value;
+ const hour=Number(parts.find(x=>x.type==='hour')?.value);
+ const minute=Number(parts.find(x=>x.type==='minute')?.value);
+ const current=hour*60+minute;
+ const closing=(day==='Fri'||day==='Sat')?23*60+20:23*60;
+ return {day,current,closing,isOpen:current>=19*60&&current<closing,closingText:closing===23*60+20?'23:20':'23:00'};
+}
 function updateStoreStatus(){
  const el=document.getElementById('zuccaOpenStatus');
  if(!el)return;
  try{
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const hour=Number(parts.find(x=>x.type==='hour')?.value);
-  const minute=Number(parts.find(x=>x.type==='minute')?.value);
-  const current=hour*60+minute;
-  const isOpen=current>=19*60&&current<23*60;
-  el.textContent=isOpen?'ABIERTO AHORA':'CERRADO · ABRIMOS 19:00';
-  el.classList.toggle('is-open',isOpen);
-  el.classList.toggle('is-closed',!isOpen);
+  const schedule=getStoreSchedule();
+  const hours=document.getElementById('storeHoursText');
+  if(hours)hours.textContent='19:00 a '+schedule.closingText+' hs.';
+  el.textContent=schedule.isOpen?'ABIERTO AHORA · PEDIDOS HASTA '+schedule.closingText:'CERRADO · PEDIDOS DE 19:00 A '+schedule.closingText;
+  el.classList.toggle('is-open',schedule.isOpen);
+  el.classList.toggle('is-closed',!schedule.isOpen);
  }catch(error){
-  el.textContent='HORARIO 19:00 A 23:00';
+  el.textContent='PEDIDOS TODOS LOS DÍAS DESDE LAS 19:00';
   el.classList.remove('is-open','is-closed');
  }
 }
@@ -1209,6 +1216,11 @@ function repeatLastOrder(){
 }
 document.getElementById('repeatLastOrder').addEventListener('click',repeatLastOrder);
 document.getElementById('sendOrder').onclick=()=>{
+ const schedule=getStoreSchedule();
+ if(!schedule.isOpen){
+  alert('En este momento no estamos tomando pedidos por la web. Podés enviar tu pedido todos los días desde las 19:00; viernes y sábados hasta las 23:20, y el resto de los días hasta las 23:00.');
+  return;
+ }
  const waPhone=(localStorage.getItem('zucca_whatsapp')||'5492473457475').replace(/\D/g,'');
  let surname=document.getElementById('customerDeliveryInfo').value.trim();
  let address=document.getElementById('customerAddress').value.trim();
