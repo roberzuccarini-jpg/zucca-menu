@@ -566,6 +566,17 @@ html:not(.xmas-active) .footer-logo::before{
   </div>
  </div>
 </div>
+<div class="combo-modal" id="pizzanesaFriesUpsellModal" role="dialog" aria-modal="true" aria-labelledby="pizzanesaFriesUpsellTitle">
+ <div class="combo-dialog">
+  <div class="drawerhead"><h2 id="pizzanesaFriesUpsellTitle">¡Mejorala con unas papas más grandes!</h2><button class="close" id="closePizzanesaFriesUpsell" type="button">Cerrar ✕</button></div>
+  <p>Tu pizzanesa ya viene con papas fritas. Por solo <strong>$5.000 más</strong>, podés llevarte una porción más grande para acompañarla.</p>
+  <div class="combo-hint">Es opcional. Podés continuar con la porción incluida sin pagar extra.</div>
+  <div class="combo-actions">
+   <button class="secondary" id="skipPizzanesaFriesUpgrade" type="button">NO, GRACIAS</button>
+   <button class="primary" id="acceptPizzanesaFriesUpgrade" type="button">SÍ, AGRANDAR +$5.000</button>
+  </div>
+ </div>
+</div>
 <div id="addToast" class="add-toast" role="status" aria-live="polite">
   <span id="addToastText" class="add-toast-text">Producto agregado al pedido</span>
   <button id="addToastView" type="button">VER PEDIDO</button>
@@ -1088,17 +1099,51 @@ document.getElementById('closeBurgerModifier').addEventListener('click',closeBur
 document.getElementById('cancelBurgerModifier').addEventListener('click',closeBurgerModifier);
 document.getElementById('confirmBurgerModifier').addEventListener('click',confirmBurgerModifier);
 document.getElementById('burgerModifierModal').addEventListener('click',event=>{if(event.target.id==='burgerModifierModal')closeBurgerModifier()});
-function add(p,modifiers=null){
+const PIZZANESA_FRIES_UPGRADE_PRICE=5000;
+const PIZZANESA_FRIES_UPGRADE_LABEL='Porción de papas fritas agrandada (+$5.000)';
+let pendingPizzanesaFriesUpsell=null;
+function isPizzanesaProduct(product){
+ const section=sections.find(item=>item.id==='pizzanesas');
+ return !!section&&(section.items||[]).some(item=>norm(item?.[0]||'')===norm(product?.[0]||''));
+}
+function openPizzanesaFriesUpsell(product,modifiers=null){
+ pendingPizzanesaFriesUpsell={product,modifiers:Array.isArray(modifiers)?modifiers.slice():[]};
+ document.getElementById('pizzanesaFriesUpsellModal').classList.add('open');
+}
+function closePizzanesaFriesUpsell(){
+ document.getElementById('pizzanesaFriesUpsellModal').classList.remove('open');
+ pendingPizzanesaFriesUpsell=null;
+}
+function finishPizzanesaFriesUpsell(upgrade){
+ if(!pendingPizzanesaFriesUpsell)return;
+ const pending=pendingPizzanesaFriesUpsell;
+ closePizzanesaFriesUpsell();
+ add(pending.product,pending.modifiers,upgrade,true);
+}
+document.getElementById('acceptPizzanesaFriesUpgrade').addEventListener('click',()=>finishPizzanesaFriesUpsell(true));
+document.getElementById('skipPizzanesaFriesUpgrade').addEventListener('click',()=>finishPizzanesaFriesUpsell(false));
+document.getElementById('closePizzanesaFriesUpsell').addEventListener('click',()=>finishPizzanesaFriesUpsell(false));
+document.getElementById('pizzanesaFriesUpsellModal').addEventListener('click',event=>{
+ if(event.target.id==='pizzanesaFriesUpsellModal')finishPizzanesaFriesUpsell(false);
+});
+function add(p,modifiers=null,pizzanesaFriesUpgrade=false,skipPizzanesaUpsell=false){
  if(!modifiers && isMediaPizzanesa(p)){openMediaPizzanesaSelector(p);return}
  if(!modifiers && isComboProduct(p)){openComboSelector(p);return}
+ if(!skipPizzanesaUpsell && !isMediaPizzanesa(p) && isPizzanesaProduct(p)){openPizzanesaFriesUpsell(p,modifiers);return}
  if(!modifiers && getBurgerModifierConfig(p)){openBurgerModifier(p);return}
  trackAnalyticsEvent('agregado_carrito',p[0]);
- const modifierKey=modifiers?modifiers.slice().sort().join('||'):'';
- let i=cart.find(x=>x.name===p[0] && (x.modifierKey||'')===modifierKey);
+ const finalModifiers=Array.isArray(modifiers)?modifiers.slice():[];
+ if(pizzanesaFriesUpgrade)finalModifiers.push(PIZZANESA_FRIES_UPGRADE_LABEL);
+ const modifierKey=finalModifiers.slice().sort().join('||');
+ const finalPrice=Number(p[1])+(pizzanesaFriesUpgrade?PIZZANESA_FRIES_UPGRADE_PRICE:0);
+ let i=cart.find(x=>x.name===p[0]&&(x.modifierKey||'')===modifierKey);
  if(i)i.qty++;
- else cart.push({name:p[0],price:p[1],qty:1,modifiers:modifiers?modifiers.slice():[],modifierKey});
+ else cart.push({name:p[0],price:finalPrice,basePrice:Number(p[1]),modifierPrice:pizzanesaFriesUpgrade?PIZZANESA_FRIES_UPGRADE_PRICE:0,qty:1,modifiers:finalModifiers,modifierKey});
  renderCart();
- const addedLabel=modifiers?.length?(isMediaPizzanesa(p)?`${p[0]} · ${modifiers[0]}`:`${p[0]} · ½ ${modifiers[0]} + ½ ${modifiers[1]}`):p[0];
+ let addedLabel=p[0];
+ if(pizzanesaFriesUpgrade)addedLabel+=' · papas agrandadas';
+ else if(isMediaPizzanesa(p)&&finalModifiers.length)addedLabel+=' · '+finalModifiers[0];
+ else if(isComboProduct(p)&&finalModifiers.length===2)addedLabel+=' · ½ '+finalModifiers[0]+' + ½ '+finalModifiers[1];
  showAddedToast(addedLabel);
 }
 function getRecommendationCandidates(){
@@ -1409,12 +1454,19 @@ document.getElementById('sendOrder').onclick=()=>{
  const itemLines=cart.map(x=>{
   let line='• '+waBold(x.qty+' x '+x.name)+' — '+waBold(money(x.price*x.qty));
   if(x.modifiers?.length){
-   const isPizzaFormat=x.modifiers.length<=2&&x.modifiers.every(m=>!/^Sin |^Agregar /.test(m));
-   if(isPizzaFormat){
-    line+=x.modifiers.length===1?'\n   '+waBold('MEDIA:')+' '+x.modifiers[0]:'\n   '+waBold('MITAD 1:')+' '+x.modifiers[0]+'\n   '+waBold('MITAD 2:')+' '+x.modifiers[1];
-   }else{
-    line+='\n   '+waBold('PERSONALIZACIÓN:')+'\n'+x.modifiers.map(m=>'   - '+m).join('\n');
+   const friesUpgrade=x.modifiers.filter(m=>m===PIZZANESA_FRIES_UPGRADE_LABEL);
+   const orderModifiers=x.modifiers.filter(m=>m!==PIZZANESA_FRIES_UPGRADE_LABEL);
+   const isMediaSelection=norm(x.name)==='media pizzanesa'&&orderModifiers.length===1;
+   const isComboSelection=norm(x.name)==='pizzanesa combinada'&&orderModifiers.length===2;
+   const isPizzaFormat=(isMediaSelection||isComboSelection)&&orderModifiers.every(m=>!/^Sin |^Agregar /.test(m));
+   if(isPizzaFormat&&isMediaSelection){
+    line+='\n   '+waBold('MEDIA:')+' '+orderModifiers[0];
+   }else if(isPizzaFormat&&isComboSelection){
+    line+='\n   '+waBold('MITAD 1:')+' '+orderModifiers[0]+'\n   '+waBold('MITAD 2:')+' '+orderModifiers[1];
+   }else if(orderModifiers.length){
+    line+='\n   '+waBold('PERSONALIZACIÓN:')+'\n'+orderModifiers.map(m=>'   - '+m).join('\n');
    }
+   if(friesUpgrade.length)line+='\n   '+waBold('EXTRA:')+' '+friesUpgrade.join(', ');
   }
   return line;
  }).join('\n');
